@@ -2,6 +2,7 @@
 __pycache__/
 *.rl
 *.rl-*
+!data/governgraph.rl
 outputs/*
 data/*_staging.json
 .env

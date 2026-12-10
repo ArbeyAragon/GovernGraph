@@ -27,7 +27,7 @@ Verified on macOS arm64, Python 3.13, relate-db 1.6.0, on 2026-12-10.
 6. **Ask the graph.** Nine explained questions and a read-only Cypher console.
 
 ## How Relate is used
-Relate runs embedded in the Python process (`relate.connect('data/govern-<hash>.rl')`), with no server or account.
+**Mode: single file.** Relate runs embedded in the Python process and the whole graph is one persistent file, [`data/governgraph.rl`](data/governgraph.rl), committed with the repo (`relate.connect('data/governgraph.rl', read_only=True)`). No server or account. A single file fits because the graph is small, public and read-only at run time: judges can clone, open and query the same store the app serves, and `./run.sh` rebuilds it from the seed files whenever they change (`data/governgraph.seed` records the seed hash).
 
 ```
 (Account)-[:FUNDS]->(Flow)-[:DESTINATION]->(Account)          budget

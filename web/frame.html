@@ -4,6 +4,10 @@
 <body><iframe id="f" title="GovernGraph app"></iframe>
 <script>
 // Shows one section of the app in a fixed frame (used for screenshots). Only same-site paths are accepted.
-const u = new URLSearchParams(location.search).get('u') || '/';
-document.getElementById('f').src = /^\/[^\/\\]/.test(u) || u === '/' ? u : '/';
+let target = '/';
+try {
+  const url = new URL(new URLSearchParams(location.search).get('u') || '/', location.origin);
+  if (url.origin === location.origin) target = url.pathname + url.search + url.hash;
+} catch (e) { /* keep the home page */ }
+document.getElementById('f').src = target;
 </script></body></html>

@@ -1,5 +1,5 @@
 """GovernGraph: free, local, evidence-first fiscal graph and policy twin on Relate."""
-import argparse, hashlib, json, math, threading, webbrowser
+import argparse, hashlib, json, math, os, threading, webbrowser
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -42,7 +42,7 @@ def build_graph():
     """Create the Relate store once per seed version, verify it, then reopen it read-only."""
     import relate
     tag = hashlib.sha256(b''.join((DATA / (n + '.json')).read_bytes() for n in SEED_FILES)).hexdigest()[:12]
-    store = DATA / ('govern-' + tag + '.rl')  # disposable, derived from seeds; never the user's other files
+    store, seed_tag = DATA / 'governgraph.rl', DATA / 'governgraph.seed'  # single-file store, committed with the repo
 
     def verify(con):
         for name, q in QUERIES.items():
@@ -53,18 +53,19 @@ def build_graph():
             if len(con.execute(MODEL_QUERIES[name]).fetchall()) != len(m[name]):
                 raise RuntimeError('Graph model mismatch: ' + name)
 
-    if store.exists():  # already built: several read-only processes can share one store
-        try:
+    if store.exists() and seed_tag.exists() and seed_tag.read_text().strip() == tag:
+        try:  # built from these exact seeds: several read-only processes can share the file
             con = relate.connect(str(store), read_only=True); verify(con); return con
         except Exception:
-            pass  # incomplete or locked by a writer: fall through and (re)build
-    con = relate.connect(str(store))
+            pass  # unreadable or incomplete: rebuild below
+    build = DATA / ('governgraph-build-' + tag + '.rl')  # derived scratch file, replaced atomically
+    if build.exists(): build.unlink()
+    con = relate.connect(str(build))
     try:
-        if not con.execute('MATCH (s:Source) RETURN count(s) AS n').single()['n']:
-            seed_graph(con)
-        verify(con)
+        seed_graph(con); verify(con)
     finally:
         con.close()
+    os.replace(build, store); seed_tag.write_text(tag + '\n')
     # Read-only: Relate itself rejects writes, which keeps the Cypher console safe.
     return relate.connect(str(store), read_only=True)
 

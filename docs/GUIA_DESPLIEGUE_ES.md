@@ -37,7 +37,7 @@ No hace falta ninguna tarjeta de crédito ni API de pago.
 
 ## 2. Configuración local (ya verificada en esta Mac, Apple Silicon)
 
-Estado verificado el 2026-12-10: `relate-db 1.6.0` y `pyarrow 26.0.1` instalan en Python 3.13 arm64; el modo completo crea `data/govern-*.rl`, responde con **"Relate DB — live Cypher queries"** y los conteos coinciden (10 flujos, 52 observaciones, 12 fuentes, 1 dato DIAN). Los 4 tests pasan.
+Estado verificado el 2026-12-10: `relate-db 1.6.0` y `pyarrow 26.0.1` instalan en Python 3.13 arm64; el modo completo crea `data/governgraph.rl`, responde con **"Relate DB — live Cypher queries"** y los conteos coinciden (10 flujos, 52 observaciones, 12 fuentes, 1 dato DIAN). Los 4 tests pasan.
 
 ```bash
 cd ~/Documents/GovernGraph
