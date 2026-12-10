@@ -20,6 +20,19 @@ def run(*cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def shoot(png, url, work):
+    """Screenshot one slide. Headless Chrome occasionally hangs, so give it a time limit and try again."""
+    for attempt in range(4):
+        if png.exists(): png.unlink()
+        try:
+            subprocess.run([CHROME, '--headless=new', f'--user-data-dir={work}/chrome-{attempt}', '--hide-scrollbars', '--window-size=1920,1080', '--force-device-scale-factor=1',
+                            '--virtual-time-budget=9000', f'--screenshot={png}', url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        except subprocess.TimeoutExpired:
+            pass
+        if png.exists() and png.stat().st_size > 20000: return
+    raise SystemExit(f'Chrome could not capture {url}')
+
+
 def duration(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)], capture_output=True, text=True, check=True)
     return float(out.stdout.strip())
@@ -53,8 +66,7 @@ def build(name, work, lang='en'):
     for i, sc in enumerate(scenes):
         png, aiff, clip = out / f'step-{i+1:02d}.png', audio[i], work / f'{tag}-{i}.mp4'
         url = f'{base}/explainer.html?' + urllib.parse.urlencode({'video': name, 'scene': i, 'still': 1, 'lang': lang})
-        run(CHROME, '--headless=new', f'--user-data-dir={work}/chrome', '--hide-scrollbars', '--window-size=1920,1080', '--force-device-scale-factor=1',
-            '--virtual-time-budget=9000', f'--screenshot={png}', url)
+        shoot(png, url, work)
         secs = duration(aiff) + (1.0 if course else 0.25)
         run('ffmpeg', '-y', '-loop', '1', '-framerate', '30', '-i', str(png), '-i', str(aiff), '-t', f'{secs:.2f}',
             '-vf', 'fade=t=in:st=0:d=0.25,format=yuv420p', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,apad', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'stillimage', '-crf', '22' if course else '20', '-r', '30',

@@ -7,3 +7,5 @@ outputs/*
 data/*_staging.json
 .env
 .DS_Store
+entrega/
+entrega.tmp/
