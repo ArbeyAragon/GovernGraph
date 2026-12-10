@@ -1,0 +1,236 @@
+{
+ "id": "E02",
+ "modulo": 1,
+ "titulo": {
+  "es": "El gemelo digital: Colombia como un grafo",
+  "en": "The digital twin: Colombia as a graph"
+ },
+ "objetivo": {
+  "es": "Entender cómo se arma el gemelo: datos oficiales, un grafo en Relate y un modelo de causas y efectos.",
+  "en": "Understand how the twin is assembled: official data, a Relate graph and a model of causes and effects."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "Un país que se puede consultar",
+    "en": "A country you can query"
+   },
+   "narracion": {
+    "es": "Un gemelo digital es una copia en datos de un sistema real, que sirve para preguntar: ¿qué pasa si? Aquí el sistema es un país. Veamos cómo se construye, paso a paso, como un diagrama de arquitectura.",
+    "en": "A digital twin is a data copy of a real system, used to ask: what if? Here the system is a country. Let us see how it is built, step by step, like an architecture diagram."
+   }
+  },
+  {
+   "id": "S2",
+   "plantilla": "arquitectura",
+   "texto": {
+    "es": "Paso 1 y 2: de las fuentes al grafo",
+    "en": "Steps 1 and 2: from sources to graph"
+   },
+   "narracion": {
+    "es": "Todo empieza en datos públicos: Banco Mundial, DANE, el decreto del presupuesto y la DIAN. Se cargan en un solo grafo de Relate: {nodes} nodos en un único archivo, dentro de Python, sin servidor ni cuentas.",
+    "en": "Everything starts with public data: the World Bank, DANE, the budget decree and the tax authority. It is loaded into one Relate graph: {nodes} nodes in a single file, inside Python, with no server and no accounts."
+   },
+   "datos": {
+    "paso": 2
+   }
+  },
+  {
+   "id": "S3",
+   "plantilla": "procedencia",
+   "texto": {
+    "es": "Sin fuente no hay cifra",
+    "en": "No source, no number"
+   },
+   "narracion": {
+    "es": "Cada dato del grafo debe estar unido a su fuente por una relación llamada evidenciado por. Una consulta de auditoría revisa los {facts} datos. Los que no tienen fuente son {missing}.",
+    "en": "Every fact in the graph must be joined to its source by a relationship called evidenced by. An audit query checks all {facts} facts. The number without a source is {missing}."
+   }
+  },
+  {
+   "id": "S4",
+   "plantilla": "arquitectura",
+   "texto": {
+    "es": "Paso 3 y 4: el modelo vive en el grafo",
+    "en": "Steps 3 and 4: the model lives in the graph"
+   },
+   "narracion": {
+    "es": "La aplicación abre el grafo en modo de solo lectura y lo consulta con Cypher. El modelo también vive allí: {n_pol} políticas y {n_links} enlaces de causa y efecto, cada uno con una fuerza y un retraso.",
+    "en": "The app opens the graph read-only and queries it with Cypher. The model lives there too: {n_pol} policies and {n_links} cause and effect links, each with a strength and a delay."
+   },
+   "datos": {
+    "paso": 4
+   }
+  },
+  {
+   "id": "S5",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Cómo simula el gemelo",
+    "en": "How the twin simulates"
+   },
+   "narracion": {
+    "es": "La simulación sigue tres reglas. Una política fortalece una capacidad. Esa capacidad empuja a otras por los enlaces, con retraso. Y cada peso adicional rinde un poco menos que el anterior. El resultado se muestra con una banda de incertidumbre.",
+    "en": "The simulation follows three rules. A policy strengthens one capability. That capability pushes others along the links, with a delay. And each extra peso yields a little less than the one before. The result is shown with an uncertainty band."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Política → capacidad",
+       "en": "Policy → capability"
+      },
+      "t": {
+       "es": "Cada política apunta a una capacidad del país.",
+       "en": "Each policy targets one capability of the country."
+      }
+     },
+     {
+      "h": {
+       "es": "Enlaces con fuerza y retraso",
+       "en": "Links with strength and delay"
+      },
+      "t": {
+       "es": "El efecto viaja por el grafo y tarda años en llegar.",
+       "en": "The effect travels through the graph and takes years to arrive."
+      }
+     },
+     {
+      "h": {
+       "es": "Rendimientos decrecientes",
+       "en": "Diminishing returns"
+      },
+      "t": {
+       "es": "Gastar el doble no produce el doble.",
+       "en": "Spending twice as much does not yield twice as much."
+      }
+     },
+     {
+      "h": {
+       "es": "Banda de incertidumbre",
+       "en": "Uncertainty band"
+      },
+      "t": {
+       "es": "Se calcula con efectos a la mitad y a una vez y media.",
+       "en": "Computed with effects at half and at one and a half times."
+      }
+     }
+    ]
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Datos y supuestos, siempre separados",
+    "en": "Data and assumptions, always apart"
+   },
+   "narracion": {
+    "es": "Una regla de honestidad. Los valores de partida son datos oficiales. Los efectos de las políticas son supuestos del modelo: están escritos en el grafo, se ven en la interfaz y se pueden cambiar. El gemelo explora escenarios; no predice el futuro.",
+    "en": "A rule of honesty. Starting values are official data. Policy effects are model assumptions: they are written in the graph, visible in the interface and adjustable. The twin explores scenarios; it does not predict the future."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Observado",
+       "en": "Observed"
+      },
+      "t": {
+       "es": "Ingreso, pobreza, empleo, presupuesto: estadísticas oficiales.",
+       "en": "Income, poverty, jobs, budget: official statistics."
+      }
+     },
+     {
+      "h": {
+       "es": "Supuesto",
+       "en": "Assumed"
+      },
+      "t": {
+       "es": "Fuerza y retraso de cada enlace: documentados y ajustables.",
+       "en": "Strength and delay of each link: documented and adjustable."
+      }
+     },
+     {
+      "h": {
+       "es": "Escenario, no pronóstico",
+       "en": "Scenario, not forecast"
+      },
+      "t": {
+       "es": "Sirve para comparar planes, no para prometer fechas.",
+       "en": "It compares plans; it does not promise dates."
+      }
+     }
+    ]
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "En el gemelo, ¿qué es un supuesto y no un dato observado?",
+    "en": "In the twin, which is an assumption and not an observed fact?"
+   },
+   "op": [
+    {
+     "es": "El ingreso por persona de Colombia",
+     "en": "Colombia's income per person"
+    },
+    {
+     "es": "La fuerza de un enlace entre capacidades",
+     "en": "The strength of a link between capabilities"
+    },
+    {
+     "es": "La pobreza monetaria del DANE",
+     "en": "DANE's monetary poverty"
+    }
+   ],
+   "ok": 1,
+   "porque": {
+    "es": "Las fuerzas y retrasos de los enlaces son supuestos del modelo, visibles y ajustables.",
+    "en": "Link strengths and delays are model assumptions, visible and adjustable."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Grafo",
+    "en": "Graph"
+   },
+   "d": {
+    "es": "Datos guardados como nodos unidos por relaciones.",
+    "en": "Data stored as nodes joined by relationships."
+   }
+  },
+  {
+   "t": {
+    "es": "Capacidad",
+    "en": "Capability"
+   },
+   "d": {
+    "es": "Un activo del país, como capital humano o infraestructura.",
+    "en": "An asset of the country, such as human capital or infrastructure."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "Primer bloque del plan: las personas.",
+  "en": "First block of the plan: people."
+ },
+ "tono": "didáctico"
+}

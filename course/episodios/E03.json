@@ -1,0 +1,282 @@
+{
+ "id": "E03",
+ "modulo": 2,
+ "titulo": {
+  "es": "Plan para las personas: educación y ciencia",
+  "en": "A plan for people: education and science"
+ },
+ "objetivo": {
+  "es": "Ver qué brechas atienden la política educativa y la de ciencia, y por dónde llegan sus efectos al ingreso.",
+  "en": "See which gaps education and science policy address, and by which routes their effects reach income."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "Empezar por las personas",
+    "en": "Start with people"
+   },
+   "narracion": {
+    "es": "El primer bloque del plan de gobierno trabaja sobre las personas: cómo aprenden y cómo el país crea conocimiento. Son las políticas más lentas, y por eso las que conviene empezar primero.",
+    "en": "The first block of the government plan works on people: how they learn and how the country creates knowledge. These are the slowest policies, which is why they should start first."
+   }
+  },
+  {
+   "id": "S2a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Educación: la brecha de aprendizaje",
+    "en": "Education: the learning gap"
+   },
+   "narracion": {
+    "es": "{learn_col} por ciento de los niños colombianos no comprende un texto sencillo al final de primaria. En los países de ingreso alto es {learn_hi}. En educación superior, la matrícula es {tert_col} por ciento frente a {tert_hi}.",
+    "en": "{learn_col} percent of Colombian children cannot understand a simple text at the end of primary school. In high-income countries it is {learn_hi}. In tertiary education, enrolment is {tert_col} percent against {tert_hi}."
+   },
+   "datos": {
+    "indicadores": [
+     "learn",
+     "tert"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S2b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan propone cuatro frentes: calidad docente, primera infancia, jornada completa y tutorías para quienes se quedan atrás. En el gemelo, la mezcla base asigna a esta política {education_spend} por ciento del producto al año.",
+    "en": "The plan proposes four fronts: teacher quality, early childhood, a full school day, and tutoring for those who fall behind. In the twin, the base mix gives this policy {education_spend} percent of output a year."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Calidad docente",
+       "en": "Teacher quality"
+      },
+      "t": {
+       "es": "Formación y acompañamiento de maestros.",
+       "en": "Training and coaching for teachers."
+      }
+     },
+     {
+      "h": {
+       "es": "Primera infancia",
+       "en": "Early childhood"
+      },
+      "t": {
+       "es": "Atención y cuidado desde los primeros años.",
+       "en": "Care and attention from the first years."
+      }
+     },
+     {
+      "h": {
+       "es": "Jornada completa",
+       "en": "Full school day"
+      },
+      "t": {
+       "es": "Más tiempo de aprendizaje en el colegio.",
+       "en": "More learning time at school."
+      }
+     },
+     {
+      "h": {
+       "es": "Tutorías",
+       "en": "Tutoring"
+      },
+      "t": {
+       "es": "Apoyo a los niños que se quedan atrás.",
+       "en": "Support for children who fall behind."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S2c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Relate encuentra {education_routes} rutas desde esta política. En la más fuerte, {education_share} por ciento del efecto llega a {education_reach} en unos {education_years} años. Los primeros efectos aparecen hacia {education_first}: es la palanca más lenta.",
+    "en": "Relate finds {education_routes} routes from this policy. On the strongest, {education_share} percent of the effect reaches {education_reach} in about {education_years} years. First effects appear around {education_first}: it is the slowest lever."
+   },
+   "datos": {
+    "politica": "education"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Ciencia: la brecha más ancha",
+    "en": "Science: the widest gap"
+   },
+   "narracion": {
+    "es": "En investigación y desarrollo, Colombia invierte {rd_col} por ciento del producto; las economías de ingreso alto, {rd_hi}. Las exportaciones de alta tecnología son {hitech_col} por ciento de las manufacturas, frente a {hitech_hi}.",
+    "en": "On research and development, Colombia invests {rd_col} percent of output; high-income economies, {rd_hi}. High-technology exports are {hitech_col} percent of manufactured exports, against {hitech_hi}."
+   },
+   "datos": {
+    "indicadores": [
+     "rd",
+     "hitech"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S3b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan combina investigación pública, laboratorios entre universidad y empresa, y adopción de tecnología en pequeñas firmas. La mezcla base le asigna {research_spend} por ciento del producto.",
+    "en": "The plan combines public research, university and industry labs, and technology adoption in small firms. The base mix gives it {research_spend} percent of output."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Investigación pública",
+       "en": "Public research"
+      },
+      "t": {
+       "es": "Más inversión pública en investigación y desarrollo.",
+       "en": "More public investment in research and development."
+      }
+     },
+     {
+      "h": {
+       "es": "Universidad y empresa",
+       "en": "University and industry"
+      },
+      "t": {
+       "es": "Laboratorios compartidos para resolver problemas productivos.",
+       "en": "Shared labs to solve production problems."
+      }
+     },
+     {
+      "h": {
+       "es": "Adopción tecnológica",
+       "en": "Technology adoption"
+      },
+      "t": {
+       "es": "Ayuda a las pequeñas empresas para usar tecnología.",
+       "en": "Help for small firms to adopt technology."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Desde ciencia, Relate encuentra {research_routes} rutas. En la principal, {research_share} por ciento del efecto llega a {research_reach} en unos {research_years} años. Medio punto del producto aquí suma {research_gain} dólares por persona en 2050, según el modelo.",
+    "en": "From science, Relate finds {research_routes} routes. On the main one, {research_share} percent of the effect reaches {research_reach} in about {research_years} years. Half a point of output here adds {research_gain} dollars per person by 2050, in the model."
+   },
+   "datos": {
+    "politica": "research"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "¿Por qué la política educativa debe empezar primero?",
+    "en": "Why should education policy start first?"
+   },
+   "op": [
+    {
+     "es": "Porque es la más barata",
+     "en": "Because it is the cheapest"
+    },
+    {
+     "es": "Porque sus efectos son los que más tardan",
+     "en": "Because its effects take the longest"
+    },
+    {
+     "es": "Porque no necesita presupuesto",
+     "en": "Because it needs no budget"
+    }
+   ],
+   "ok": 1,
+   "porque": {
+    "es": "El aprendizaje tarda años en llegar al mercado laboral: es el retraso más largo del modelo.",
+    "en": "Learning takes years to reach the labour market: it is the longest delay in the model."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Pobreza de aprendizaje",
+    "en": "Learning poverty"
+   },
+   "d": {
+    "es": "Niños que no comprenden un texto sencillo al final de primaria.",
+    "en": "Children who cannot understand a simple text by the end of primary school."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "Segundo bloque: infraestructura y justicia.",
+  "en": "Second block: infrastructure and justice."
+ },
+ "tono": "didáctico"
+}

@@ -1,0 +1,209 @@
+{
+ "id": "E01",
+ "modulo": 1,
+ "titulo": {
+  "es": "El destino: qué significa ser un país de ingreso alto",
+  "en": "The destination: what high income means"
+ },
+ "objetivo": {
+  "es": "Ubicar a Colombia frente a la línea de ingreso alto del Banco Mundial y leer las brechas que la separan.",
+  "en": "Place Colombia against the World Bank high-income line and read the gaps that separate it."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "¿Cuándo llega Colombia al primer mundo?",
+    "en": "When does Colombia reach the first world?"
+   },
+   "narracion": {
+    "es": "Bienvenidos. En este curso tratamos a Colombia como un gemelo digital: un modelo del país, hecho con datos oficiales, donde podemos probar planes de gobierno antes de ejecutarlos. Empezamos por el destino: qué significa ser un país de ingreso alto.",
+    "en": "Welcome. In this course we treat Colombia as a digital twin: a model of the country, built from official data, where we can test government plans before running them. We start with the destination: what it means to be a high-income country."
+   }
+  },
+  {
+   "id": "S2",
+   "plantilla": "problema",
+   "texto": {
+    "es": "La línea de ingreso alto",
+    "en": "The high-income line"
+   },
+   "narracion": {
+    "es": "El Banco Mundial clasifica a los países por su ingreso por persona. Colombia está en {gni} dólares. La línea de ingreso alto está en {threshold}. Si el país crece como en la última década, {growth} por ciento al año, la cruza en {base_year}.",
+    "en": "The World Bank classifies countries by income per person. Colombia stands at {gni} dollars. The high-income line is {threshold}. If the country grows as it did over the last decade, {growth} percent a year, it crosses the line in {base_year}."
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "La brecha de fondo: producir más por persona",
+    "en": "The underlying gap: producing more per person"
+   },
+   "narracion": {
+    "es": "El ingreso depende de cuánto produce cada trabajador. En Colombia son {prod_col} dólares por persona ocupada; en las economías de ingreso alto, {prod_hi}. La inversión es {inv_col} por ciento del producto, frente a {inv_hi}.",
+    "en": "Income depends on how much each worker produces. In Colombia it is {prod_col} dollars per person employed; in high-income economies, {prod_hi}. Investment is {inv_col} percent of output, against {inv_hi}."
+   },
+   "datos": {
+    "indicadores": [
+     "prod",
+     "inv"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "La brecha en las personas",
+    "en": "The gap in people"
+   },
+   "narracion": {
+    "es": "Mirar a las personas explica la brecha. {learn_col} por ciento de los niños no comprende un texto sencillo al terminar primaria; en ingreso alto es {learn_hi}. Y {vuln_col} por ciento del empleo es vulnerable, frente a {vuln_hi}.",
+    "en": "Looking at people explains the gap. {learn_col} percent of children cannot understand a simple text by the end of primary school; in high-income economies it is {learn_hi}. And {vuln_col} percent of jobs are vulnerable, against {vuln_hi}."
+   },
+   "datos": {
+    "indicadores": [
+     "learn",
+     "tert",
+     "vuln"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "La brecha en innovación y conexión",
+    "en": "The gap in innovation and connection"
+   },
+   "narracion": {
+    "es": "Colombia invierte {rd_col} por ciento del producto en investigación y desarrollo; los países de ingreso alto, {rd_hi}. En internet la distancia es menor: {net_col} por ciento de la población lo usa, frente a {net_hi}.",
+    "en": "Colombia invests {rd_col} percent of output in research and development; high-income countries, {rd_hi}. On internet use the distance is smaller: {net_col} percent of the population, against {net_hi}."
+   },
+   "datos": {
+    "indicadores": [
+     "rd",
+     "hitech",
+     "net",
+     "lpi"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Tres cuidados al leer la meta",
+    "en": "Three cautions when reading the goal"
+   },
+   "narracion": {
+    "es": "Tres cuidados. Ingreso alto es una clasificación de ingreso, no una medida completa de bienestar. La pobreza monetaria hoy es {pov_now} por ciento, y también cuenta. Y cada cifra de este curso viene de una fuente oficial que el grafo puede mostrar.",
+    "en": "Three cautions. High income is an income class, not a complete measure of wellbeing. Monetary poverty today is {pov_now} percent, and it counts too. And every figure in this course comes from an official source that the graph can show."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Ingreso no es bienestar",
+       "en": "Income is not wellbeing"
+      },
+      "t": {
+       "es": "La línea mide ingreso por persona, no salud, seguridad ni desigualdad.",
+       "en": "The line measures income per person, not health, safety or inequality."
+      }
+     },
+     {
+      "h": {
+       "es": "La pobreza también cuenta",
+       "en": "Poverty counts too"
+      },
+      "t": {
+       "es": "Pobreza monetaria hoy: {pov_now}% (DANE).",
+       "en": "Monetary poverty today: {pov_now}% (DANE)."
+      }
+     },
+     {
+      "h": {
+       "es": "Sin fuente no hay cifra",
+       "en": "No source, no number"
+      },
+      "t": {
+       "es": "Cada dato enlaza a su documento oficial en el grafo.",
+       "en": "Every value links to its official document in the graph."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "¿Qué mide la línea de ingreso alto del Banco Mundial?",
+    "en": "What does the World Bank high-income line measure?"
+   },
+   "op": [
+    {
+     "es": "El ingreso nacional por persona",
+     "en": "National income per person"
+    },
+    {
+     "es": "La felicidad de la población",
+     "en": "How happy people are"
+    },
+    {
+     "es": "El tamaño del presupuesto",
+     "en": "The size of the budget"
+    }
+   ],
+   "ok": 0,
+   "porque": {
+    "es": "Es una clasificación por ingreso nacional bruto por persona. No mide bienestar completo.",
+    "en": "It is a classification by gross national income per person. It does not measure full wellbeing."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Ingreso nacional bruto por persona",
+    "en": "Gross national income per person"
+   },
+   "d": {
+    "es": "Ingreso total de un país dividido por su población, en dólares (método Atlas).",
+    "en": "A country's total income divided by its population, in dollars (Atlas method)."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "Cómo se construye el gemelo digital del país.",
+  "en": "How the country's digital twin is built."
+ },
+ "tono": "didáctico"
+}

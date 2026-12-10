@@ -1,0 +1,362 @@
+{
+ "id": "E06",
+ "modulo": 3,
+ "titulo": {
+  "es": "El plan de gobierno completo",
+  "en": "The full government plan"
+ },
+ "objetivo": {
+  "es": "Combinar las seis políticas, leer el resultado del gemelo y conocer sus límites.",
+  "en": "Combine the six policies, read the result of the twin and know its limits."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "Seis políticas, un solo plan",
+    "en": "Six policies, one plan"
+   },
+   "narracion": {
+    "es": "Ya vimos cada política por separado. Un plan de gobierno las combina, con un presupuesto limitado y un orden en el tiempo. Probemos una mezcla equilibrada en el gemelo digital.",
+    "en": "We have seen each policy on its own. A government plan combines them, with a limited budget and an order in time. Let us test a balanced mix in the digital twin."
+   }
+  },
+  {
+   "id": "S2",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "La mezcla equilibrada",
+    "en": "The balanced mix"
+   },
+   "narracion": {
+    "es": "La mezcla equilibrada suma {cost} por ciento del producto al año. Educación e infraestructura reciben {education_spend} cada una; ciencia y desarrollo rural, {research_spend}; justicia y formalización, {justice_spend}.",
+    "en": "The balanced mix adds up to {cost} percent of output a year. Education and infrastructure get {education_spend} each; science and rural development, {research_spend}; justice and formalisation, {justice_spend}."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Educación",
+       "en": "Education"
+      },
+      "t": {
+       "es": "{education_spend}% del PIB al año",
+       "en": "{education_spend}% of GDP a year"
+      }
+     },
+     {
+      "h": {
+       "es": "Ciencia e innovación",
+       "en": "Science and innovation"
+      },
+      "t": {
+       "es": "{research_spend}% del PIB al año",
+       "en": "{research_spend}% of GDP a year"
+      }
+     },
+     {
+      "h": {
+       "es": "Infraestructura",
+       "en": "Infrastructure"
+      },
+      "t": {
+       "es": "{infrastructure_spend}% del PIB al año",
+       "en": "{infrastructure_spend}% of GDP a year"
+      }
+     },
+     {
+      "h": {
+       "es": "Justicia y seguridad",
+       "en": "Justice and security"
+      },
+      "t": {
+       "es": "{justice_spend}% del PIB al año",
+       "en": "{justice_spend}% of GDP a year"
+      }
+     },
+     {
+      "h": {
+       "es": "Empleo formal",
+       "en": "Formal work"
+      },
+      "t": {
+       "es": "{formalization_spend}% del PIB al año",
+       "en": "{formalization_spend}% of GDP a year"
+      }
+     },
+     {
+      "h": {
+       "es": "Desarrollo rural",
+       "en": "Rural development"
+      },
+      "t": {
+       "es": "{rural_spend}% del PIB al año",
+       "en": "{rural_spend}% of GDP a year"
+      }
+     }
+    ],
+    "nota": {
+     "es": "Mezcla base del simulador. Se puede cambiar en la aplicación.",
+     "en": "Base mix of the simulator. It can be changed in the app."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "plantilla": "resultado",
+   "texto": {
+    "es": "Lo que cambia con el plan",
+    "en": "What the plan changes"
+   },
+   "narracion": {
+    "es": "Sin política nueva, Colombia cruza la línea en {base_year}. Con la mezcla equilibrada, en {mix_year}; la banda va de {band_lo} a {band_hi}. La pobreza de 2050 baja de {pov_base} a {pov_mix} por ciento. Es un escenario del modelo, no un pronóstico.",
+    "en": "With no new policy, Colombia crosses the line in {base_year}. With the balanced mix, in {mix_year}; the band runs from {band_lo} to {band_hi}. Poverty in 2050 falls from {pov_base} to {pov_mix} percent. It is a model scenario, not a forecast."
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "El orden importa: cuándo aparece cada efecto",
+    "en": "Sequence matters: when each effect appears"
+   },
+   "narracion": {
+    "es": "El orden importa. Formalización muestra efectos hacia {formalization_first}; justicia y desarrollo rural, hacia {justice_first}; ciencia e infraestructura, hacia {research_first}; educación, hacia {education_first}. Lo lento se empieza hoy; lo rápido da resultados mientras tanto.",
+    "en": "Sequence matters. Formalisation shows effects around {formalization_first}; justice and rural development, around {justice_first}; science and infrastructure, around {research_first}; education, around {education_first}. Start the slow ones today; the fast ones deliver in the meantime."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": "{formalization_first}",
+      "t": {
+       "es": "Empleo formal",
+       "en": "Formal work"
+      }
+     },
+     {
+      "h": "{justice_first}",
+      "t": {
+       "es": "Justicia y seguridad",
+       "en": "Justice and security"
+      }
+     },
+     {
+      "h": "{rural_first}",
+      "t": {
+       "es": "Desarrollo rural",
+       "en": "Rural development"
+      }
+     },
+     {
+      "h": "{research_first}",
+      "t": {
+       "es": "Ciencia e innovación",
+       "en": "Science and innovation"
+      }
+     },
+     {
+      "h": "{infrastructure_first}",
+      "t": {
+       "es": "Infraestructura",
+       "en": "Infrastructure"
+      }
+     },
+     {
+      "h": "{education_first}",
+      "t": {
+       "es": "Educación",
+       "en": "Education"
+      }
+     }
+    ],
+    "nota": {
+     "es": "Año aproximado del primer efecto visible en el modelo.",
+     "en": "Approximate year of the first visible effect in the model."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Cómo se paga",
+    "en": "How it is paid for"
+   },
+   "narracion": {
+    "es": "El plan cuesta {cost} por ciento del producto cada año. A medida que crecen el ingreso y el empleo formal, crece también el recaudo. En el modelo, ese recaudo adicional cubre el costo anual a partir de {payback}.",
+    "en": "The plan costs {cost} percent of output every year. As income and formal jobs grow, so does tax revenue. In the model, that extra revenue covers the yearly cost from {payback} onwards."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Costo",
+       "en": "Cost"
+      },
+      "t": {
+       "es": "{cost}% del PIB cada año.",
+       "en": "{cost}% of GDP every year."
+      }
+     },
+     {
+      "h": {
+       "es": "Recaudo hoy",
+       "en": "Tax revenue today"
+      },
+      "t": {
+       "es": "{tax_col}% del PIB (Banco Mundial).",
+       "en": "{tax_col}% of GDP (World Bank)."
+      }
+     },
+     {
+      "h": {
+       "es": "Punto de equilibrio",
+       "en": "Break-even"
+      },
+      "t": {
+       "es": "El recaudo adicional cubre el costo desde {payback}.",
+       "en": "Extra revenue covers the cost from {payback}."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Resultado del modelo con sus supuestos; no es una proyección fiscal oficial.",
+     "en": "Model result under its assumptions; not an official fiscal projection."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Los límites del gemelo",
+    "en": "The limits of the twin"
+   },
+   "narracion": {
+    "es": "Tres límites. Los efectos son supuestos y aún deben calibrarse con evaluaciones publicadas. El modelo no incluye choques externos ni política. Y todavía no conecta presupuestos municipales, proyectos ni contratos. Úsalo para comparar planes y discutir supuestos.",
+    "en": "Three limits. The effects are assumptions and still need calibrating against published evaluations. The model leaves out external shocks and politics. And it does not yet connect municipal budgets, projects or contracts. Use it to compare plans and debate assumptions."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Supuestos por calibrar",
+       "en": "Assumptions to calibrate"
+      },
+      "t": {
+       "es": "Cada enlace debe contrastarse con evaluaciones publicadas.",
+       "en": "Each link should be checked against published evaluations."
+      }
+     },
+     {
+      "h": {
+       "es": "Sin choques externos",
+       "en": "No external shocks"
+      },
+      "t": {
+       "es": "No simula crisis, precios internacionales ni política.",
+       "en": "It does not simulate crises, world prices or politics."
+      }
+     },
+     {
+      "h": {
+       "es": "Datos por conectar",
+       "en": "Data still to connect"
+      },
+      "t": {
+       "es": "Presupuestos municipales, proyectos y contratos.",
+       "en": "Municipal budgets, projects and contracts."
+      }
+     }
+    ]
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "plantilla": "cierre",
+   "texto": {
+    "es": "GovernGraph",
+    "en": "GovernGraph"
+   },
+   "narracion": {
+    "es": "Ese es el plan completo en el gemelo digital. El código y los datos son abiertos: cambia la mezcla, cambia los supuestos y pregúntale al grafo de dónde sale cada cifra. Gracias por acompañarnos.",
+    "en": "That is the full plan in the digital twin. The code and the data are open: change the mix, change the assumptions and ask the graph where each figure comes from. Thank you for joining us."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "¿Qué muestra la banda de incertidumbre del resultado?",
+    "en": "What does the uncertainty band of the result show?"
+   },
+   "op": [
+    {
+     "es": "El margen de error de los datos del DANE",
+     "en": "The margin of error of DANE's data"
+    },
+    {
+     "es": "El resultado si las políticas rinden la mitad o una vez y media",
+     "en": "The result if policies work half or one and a half times as well"
+    },
+    {
+     "es": "La inflación esperada",
+     "en": "Expected inflation"
+    }
+   ],
+   "ok": 1,
+   "porque": {
+    "es": "La banda repite la simulación con los efectos a la mitad y a una vez y media.",
+    "en": "The band reruns the simulation with effects at half and at one and a half times."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Punto de equilibrio",
+    "en": "Break-even"
+   },
+   "d": {
+    "es": "Año en que el recaudo adicional iguala el costo anual del plan.",
+    "en": "Year in which extra revenue equals the yearly cost of the plan."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "Abre la aplicación y prueba tu propia mezcla.",
+  "en": "Open the app and test your own mix."
+ },
+ "tono": "didáctico"
+}

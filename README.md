@@ -24,7 +24,25 @@ Verified on macOS arm64, Python 3.13, relate-db 1.6.0, on 2026-12-10.
 3. **The gaps.** 13 World Bank indicators, Colombia against high-income economies, each linked to its API source.
 4. **Public money.** Sankey of the 2025 initial national budget (COP 523.007 trillion). Click a stream to see its path in the graph to the decree or report it comes from. Derived values (the 12 trillion financing gap) are hatched and labelled.
 5. **Poverty by city.** DANE's 23 city survey areas, 2024 and 2025.
-6. **Ask the graph.** Nine explained questions and a read-only Cypher console.
+6. **Ask the graph.** Twelve explained questions and a read-only Cypher console, including three graph patterns taken from Neo4j use cases: impact analysis ("if infrastructure stalls, what else is affected?"), root cause ("what feeds household income?") and a gap-based recommendation.
+7. **Step by step.** `http://127.0.0.1:8765/explainer.html` walks through the pitch, the architecture, the six policies and the course as a diagram that updates at each step, with every number read from the graph.
+
+![The policy twin](docs/screenshots/app-01.png)
+
+## Videos and course
+All videos are generated from the live graph by `build_video.py` (headless Chrome, FFmpeg and local synthetic narration; nothing paid). Narration uses [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open text-to-speech model, when a Python with `kokoro` is available (set `GG_KOKORO_PY`), and falls back to the macOS system voice. The app itself never calls an AI model.
+
+Demo video on YouTube: https://youtu.be/ugJP5Cco28E
+
+| Video | File |
+|---|---|
+| Two-minute pitch (hackathon demo) | [`videos/governgraph-pitch.mp4`](videos/governgraph-pitch.mp4) |
+| How it works, as an architecture diagram | [`videos/governgraph-architecture.mp4`](videos/governgraph-architecture.mp4) |
+| The six policies | [`videos/governgraph-policies.mp4`](videos/governgraph-policies.mp4) |
+| Course in English, six episodes | [`videos/course/governgraph-course-en.mp4`](videos/course/governgraph-course-en.mp4), episodes in `videos/course/en/` |
+| Curso en español, seis episodios | [`videos/course/governgraph-course-es.mp4`](videos/course/governgraph-course-es.mp4), episodios en `videos/course/es/` |
+
+The course, *Colombia as a digital twin*, explains which government plans would move the country toward high income. Its scripts are in [`course/`](course/README.md), in Spanish and English; numbers in the narration are markers filled from Relate at build time. Rebuild with `.venv/bin/python build_video.py pitch architecture policies course`.
 
 ## How Relate is used
 **Mode: single file.** Relate runs embedded in the Python process and the whole graph is one persistent file, [`data/governgraph.rl`](data/governgraph.rl), committed with the repo (`relate.connect('data/governgraph.rl', read_only=True)`). No server or account. A single file fits because the graph is small, public and read-only at run time: judges can clone, open and query the same store the app serves, and `./run.sh` rebuilds it from the seed files whenever they change (`data/governgraph.seed` records the seed hash).
@@ -50,10 +68,10 @@ Verified on macOS arm64, Python 3.13, relate-db 1.6.0, on 2026-12-10.
 - Limits are in `docs/DATA_LIMITATIONS.md`.
 
 ## Tests
-`.venv/bin/python -m unittest discover -s tests -v` runs 15 tests: data balance and sources, simulator behaviour, and six that query Relate (skipped if `relate-db` is missing). `node --check web/app.js` is optional.
+`.venv/bin/python -m unittest discover -s tests -v` runs 19 tests: data balance and sources, simulator behaviour, six that query Relate and four for the video stories and the bilingual course (skipped if `relate-db` is missing). `node --check web/app.js` is optional.
 
 ## AI-assisted development
-Built with help from Anthropic's Claude Code, and ChatGPT for early research framing. Figures come from the official documents and APIs in `data/sources.csv`; no AI is called at runtime.
+Built with help from Anthropic's Claude Code, and ChatGPT for early research framing. Figures come from the official documents and APIs in `data/sources.csv`; no AI is called at runtime. Video narration is synthetic speech generated locally (Kokoro-82M).
 
 ## License
 MIT (see `LICENSE`). Data remain subject to the terms of their publishers.

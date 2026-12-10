@@ -1,0 +1,174 @@
+{
+ "id": "governgraph_colombia",
+ "titulo": {
+  "es": "Colombia como gemelo digital: políticas para llegar al ingreso alto",
+  "en": "Colombia as a digital twin: policies to reach high income"
+ },
+ "sinopsis": {
+  "es": "Seis episodios que explican, con datos oficiales y un modelo transparente, qué planes de gobierno acercarían a Colombia al ingreso alto.",
+  "en": "Six episodes that explain, with official data and a transparent model, which government plans would move Colombia toward high income."
+ },
+ "idiomas": [
+  "es",
+  "en"
+ ],
+ "voces": {
+  "es": "Kokoro ef_dora (respaldo: Paulina de macOS)",
+  "en": "Kokoro af_heart (fallback: macOS Samantha)"
+ },
+ "modulos": [
+  {
+   "n": 1,
+   "titulo": {
+    "es": "El destino y el gemelo",
+    "en": "The destination and the twin"
+   }
+  },
+  {
+   "n": 2,
+   "titulo": {
+    "es": "Los planes",
+    "en": "The plans"
+   }
+  },
+  {
+   "n": 3,
+   "titulo": {
+    "es": "El plan completo",
+    "en": "The full plan"
+   }
+  }
+ ],
+ "episodios": [
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06"
+ ],
+ "nombres": {
+  "Learning from early childhood": "Aprendizaje desde la primera infancia",
+  "Science, technology and innovation": "Ciencia, tecnología e innovación",
+  "Roads, logistics, energy and internet": "Vías, logística, energía e internet",
+  "Security, justice and clean contracting": "Seguridad, justicia y contratación limpia",
+  "Making formal work easier": "Facilitar el empleo formal",
+  "Rural and regional development": "Desarrollo rural y regional",
+  "Human capital": "Capital humano",
+  "Innovation": "Innovación",
+  "Infrastructure": "Infraestructura",
+  "Rule of law and security": "Estado de derecho y seguridad",
+  "Rural inclusion": "Inclusión rural",
+  "Private investment": "Inversión privada",
+  "Productivity": "Productividad",
+  "Formal employment": "Empleo formal",
+  "Household income": "Ingreso de los hogares",
+  "Tax base": "Base tributaria"
+ },
+ "indicadores": {
+  "prod": {
+   "match": "GDP per person employed",
+   "nombre": {
+    "es": "Producto por persona ocupada (US$ PPA)",
+    "en": "Output per person employed (PPP $)"
+   },
+   "dec": 0
+  },
+  "inv": {
+   "match": "Gross capital formation",
+   "nombre": {
+    "es": "Inversión (% del PIB)",
+    "en": "Investment (% of GDP)"
+   },
+   "dec": 1
+  },
+  "learn": {
+   "match": "Learning poverty",
+   "nombre": {
+    "es": "Niños que no comprenden un texto sencillo (%)",
+    "en": "Children who cannot read a simple text (%)"
+   },
+   "dec": 0,
+   "menor_es_mejor": true
+  },
+  "tert": {
+   "match": "School enrollment, tertiary",
+   "nombre": {
+    "es": "Matrícula en educación superior (%)",
+    "en": "Tertiary enrolment (%)"
+   },
+   "dec": 0
+  },
+  "vuln": {
+   "match": "Vulnerable employment",
+   "nombre": {
+    "es": "Empleo vulnerable (%)",
+    "en": "Vulnerable employment (%)"
+   },
+   "dec": 0,
+   "menor_es_mejor": true
+  },
+  "unemp": {
+   "match": "Unemployment, total",
+   "nombre": {
+    "es": "Desempleo (%)",
+    "en": "Unemployment (%)"
+   },
+   "dec": 1,
+   "menor_es_mejor": true
+  },
+  "rd": {
+   "match": "Research and development",
+   "nombre": {
+    "es": "Investigación y desarrollo (% del PIB)",
+    "en": "Research and development (% of GDP)"
+   },
+   "dec": 2
+  },
+  "hitech": {
+   "match": "High-technology exports",
+   "nombre": {
+    "es": "Exportaciones de alta tecnología (% de manufacturas)",
+    "en": "High-technology exports (% of manufactures)"
+   },
+   "dec": 0
+  },
+  "net": {
+   "match": "Individuals using the Internet",
+   "nombre": {
+    "es": "Personas que usan internet (%)",
+    "en": "People using the internet (%)"
+   },
+   "dec": 0
+  },
+  "lpi": {
+   "match": "Logistics performance",
+   "nombre": {
+    "es": "Desempeño logístico (1 a 5)",
+    "en": "Logistics performance (1 to 5)"
+   },
+   "dec": 1
+  },
+  "elec": {
+   "match": "Access to electricity, rural",
+   "nombre": {
+    "es": "Electricidad rural (% de la población rural)",
+    "en": "Rural electricity (% of rural population)"
+   },
+   "dec": 0
+  },
+  "tax": {
+   "match": "Tax revenue",
+   "nombre": {
+    "es": "Recaudo tributario (% del PIB)",
+    "en": "Tax revenue (% of GDP)"
+   },
+   "dec": 1
+  }
+ },
+ "reglas": [
+  "Toda cifra narrada es un marcador {así} que se llena desde el grafo de Relate al generar el video.",
+  "Los efectos de las políticas son supuestos del modelo (docs/MODEL.md) y se nombran como tales.",
+  "Cada episodio: objetivo, escenas, quiz, glosario y siguiente."
+ ]
+}

@@ -312,6 +312,77 @@ def storyboard(con, data, video):
     return {'video': video, 'scenes': scenes}
 
 
+COURSE = ROOT / 'course'
+KIND = {'titulo': 'title', 'problema': 'problem', 'brechas': 'gaps', 'tarjetas': 'cards', 'arquitectura': 'architecture', 'procedencia': 'provenance',
+        'politica': 'policy', 'resultado': 'result', 'quiz': 'quiz', 'cierre': 'close'}
+
+
+def course_story(con, data, episode, lang):
+    """One course episode as scenes. Texts come from course/episodios/*.json; every {number} is filled from the graph now."""
+    import re
+    lang = 'es' if lang == 'es' else 'en'
+    curso = json.loads((COURSE / 'curso.json').read_text())
+    if episode not in curso['episodios']: raise ValueError('Unknown episode')
+    ep = json.loads((COURSE / 'episodios' / (episode + '.json')).read_text())
+    base = storyboard(con, data, 'architecture')['scenes']; result, arch = base[0]['data'], base[1]['data']
+    model = get_model(con); facts = result['facts']; sim = simulate(model, facts, {}); rank = {r['id']: r for r in sim['ranking']}
+    name = (lambda s: curso['nombres'].get(s, s)) if lang == 'es' else (lambda s: s)
+
+    def context(spoken):
+        def fmt(v, dec=0):
+            s = f'{v:,.{dec}f}'
+            if lang != 'es': return s
+            return s.replace(',', '' if spoken else '\u00a0').replace('.', ',').replace('\u00a0', '.')  # the Spanish voice reads plain digits; captions keep separators
+
+        g = lambda v: fmt(v, 0 if float(v).is_integer() else 1 if round(v, 1) == round(v, 2) else 2)
+        ctx = {'gni': fmt(facts['gni']), 'threshold': fmt(result['threshold']), 'growth': fmt(facts['base_growth'], 2), 'pov_now': g(facts['poverty']),
+               'base_year': sim['baseline']['crossing_year'], 'mix_year': sim['scenario']['crossing_year'], 'band_lo': sim['high']['crossing_year'], 'band_hi': sim['low']['crossing_year'],
+               'cost': g(sim['scenario']['cost']), 'payback': sim['scenario']['payback_year'], 'pov_base': g(result['poverty_base']), 'pov_mix': g(result['poverty_mix']),
+               'nodes': arch['nodes'], 'facts': arch['facts'], 'missing': arch['missing'], 'n_pol': arch['policies'], 'n_links': arch['links']}
+        for key, row in gaps.items(): ctx[key + '_col'], ctx[key + '_hi'] = fmt(row['col'], row['dec']), fmt(row['hi'], row['dec'])
+        for pol in model['policies']:
+            rows, r, k = paths[pol['id']], rank[pol['id']], pol['id'] + '_'
+            ctx.update({k + 'routes': len(rows), k + 'share': round(rows[0]['transmission'] * 100), k + 'reach': name(rows[0]['reaches']).lower(), k + 'years': rows[0]['years_to_arrive'],
+                        k + 'first': r['first_effect_year'], k + 'gain': fmt(r['gni_gain_2050']), k + 'pov': g(abs(r['poverty_change_2050'])), k + 'spend': g(pol['default_spend'])})
+        return ctx
+
+    gaps = {}
+    for row in run_cypher(con, EXPLORE['gaps']['cypher'])['rows']:
+        for key, spec in curso['indicadores'].items():
+            if row['indicator'].startswith(spec['match']):
+                gaps[key] = {'label': spec['nombre'][lang], 'col': row['colombia'], 'hi': row['high_income'], 'col_year': row['col_year'], 'hi_year': row['hi_year'],
+                             'dec': spec['dec'], 'lower_better': bool(spec.get('menor_es_mejor'))}
+    paths = {pol['id']: run_cypher(con, PATHS, {'id': pol['id']})['rows'] for pol in model['policies']}
+    shown, spoken = context(False), context(True)
+
+    def fill(x, ctx=None):
+        ctx = shown if ctx is None else ctx
+        if isinstance(x, dict) and set(x) == {'es', 'en'}: x = x[lang]
+        if isinstance(x, str): return re.sub(r'\{(\w+)\}', lambda m: str(ctx[m.group(1)]), x)  # a missing key fails loudly: no invented numbers
+        if isinstance(x, list): return [fill(i, ctx) for i in x]
+        if isinstance(x, dict): return {k: fill(v, ctx) for k, v in x.items()}
+        return x
+
+    labelled = {**model, 'policies': [{**x, 'name': name(x['name'])} for x in model['policies']], 'capabilities': [{**c, 'name': name(c['name'])} for c in model['capabilities']]}
+    scenes = []
+    for sc in ep['escenas']:
+        kind, d = KIND[sc['plantilla']], fill(sc.get('datos', {}))
+        if kind == 'title': d = {'objective': fill(ep['objetivo']), 'course': fill(curso['titulo']), 'episode': ep['id']}
+        elif kind in ('problem', 'result', 'close'): d = result
+        elif kind == 'gaps': d = {'rows': [gaps[k] for k in d['indicadores']]}
+        elif kind == 'architecture': d = {**arch, 'step': d['paso']}
+        elif kind == 'provenance': d = arch
+        elif kind == 'policy':
+            rows = [{**r, 'steps': [name(s) for s in r['steps']]} for r in paths[d['politica']][:3]]
+            d = {'model': labelled, 'policy': d['politica'], 'paths': rows, 'rank': rank[d['politica']]}
+        scenes.append({'id': sc['id'], 'kind': kind, 'title': fill(sc['texto']), 'narration': fill(sc['narracion'], spoken), 'caption': fill(sc['narracion']), 'data': d, 'ref': sc.get('ref', [])})
+    for i, qz in enumerate(ep.get('quiz', [])):
+        qz = fill(qz); intro = 'Una pregunta para repasar. ' if lang == 'es' else 'A question to review. '; ans = ' La respuesta: ' if lang == 'es' else ' The answer: '
+        say = intro + qz['p'] + ans + qz['op'][qz['ok']] + '. ' + qz['porque'] + (' Sigue: ' if lang == 'es' else ' Next: ') + fill(ep['siguiente'])
+        scenes.append({'id': f'Q{i + 1}', 'kind': 'quiz', 'title': 'Repaso' if lang == 'es' else 'Review', 'data': qz, 'narration': say, 'caption': say})
+    return {'video': episode, 'lang': lang, 'title': fill(ep['titulo']), 'scenes': scenes}
+
+
 def report(data):
     f = data['flows']; n = data['needs']; tax = data['tax'][0]
     total = sum(x['amount_cop'] for x in f if x['destination'] == 'Initial national budget')
@@ -359,7 +430,12 @@ def main():
         if path in ('/api/paths', '/api/explore', '/api/trace', '/api/storyboard') and con is None: return no_graph
         if path == '/api/paths': return 200, run_cypher(con, PATHS, {'id': one('id')})
         if path == '/api/trace': return 200, run_cypher(con, TRACE, {'id': one('id')})
-        if path == '/api/storyboard': return 200, storyboard(con, getdata(), one('video') or 'pitch')
+        if path == '/api/storyboard':
+            video = one('video') or 'pitch'
+            if video.startswith('E'):
+                try: return 200, course_story(con, getdata(), video, one('lang'))
+                except ValueError as e: return 404, {'error': str(e)}
+            return 200, storyboard(con, getdata(), video)
         if path == '/api/explore':
             key = one('q')
             if key == '': return 200, EXPLORE

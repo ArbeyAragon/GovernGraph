@@ -6,7 +6,11 @@
 
 **GitHub:** https://github.com/ArbeyAragon/GovernGraph (public, topics `relate`, `relate-neo4j-hackathon`)
 
-**Demo video:** <YouTube link, ≤ 2 min, unlisted or public>
+**Demo video:** https://youtu.be/ugJP5Cco28E (unlisted, 1 min 57 s; source `videos/governgraph-pitch.mp4`).
+
+**Relate mode (Additional info):** Single file, `data/governgraph.rl`.
+
+**Gallery:** `docs/screenshots/` (thumbnail, six app screenshots, two diagrams).
 
 ## Inspiration
 Colombia's income per person is US$7,900; the World Bank's high-income line is US$14,375. At the pace of the last decade (1.28% a year) the country would not cross it until the 2070s. The data to discuss what could change that exists, but it is scattered across decrees, PDFs and portals, and policy debate rarely shows its assumptions.
@@ -17,7 +21,7 @@ GovernGraph is a policy twin for Colombia on a Relate graph.
 - **Follow the mechanism.** Pick a policy and see every route it takes through the economy to household income, found by Relate with a variable-length traversal.
 - **See the gaps.** 13 World Bank indicators, Colombia against high-income economies.
 - **Follow the money.** The 2025 national budget as a Sankey; click any stream to trace it through the graph to its official document.
-- **Ask the graph.** Nine explained Cypher questions and a read-only console.
+- **Ask the graph.** Twelve explained Cypher questions and a read-only console.
 Starting values are official statistics. Every policy effect is an assumption that is stored in the graph, shown in the interface and adjustable. It is a scenario tool, not a forecast.
 
 ## How we built it

@@ -1,0 +1,282 @@
+{
+ "id": "E05",
+ "modulo": 2,
+ "titulo": {
+  "es": "Plan para el empleo y el territorio",
+  "en": "A plan for jobs and territory"
+ },
+ "objetivo": {
+  "es": "Entender las dos políticas que actúan más rápido sobre los hogares: formalización y desarrollo rural.",
+  "en": "Understand the two policies that act fastest on households: formalisation and rural development."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "Lo que sienten los hogares",
+    "en": "What households feel"
+   },
+   "narracion": {
+    "es": "El tercer bloque es el más cercano a la vida diaria: tener un empleo formal y poder vivir del campo. Son las palancas más rápidas del plan, y las que más mueven la pobreza.",
+    "en": "The third block is the closest to daily life: having a formal job and being able to live from the land. These are the fastest levers of the plan, and the ones that move poverty the most."
+   }
+  },
+  {
+   "id": "S2a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Empleo: la brecha de la informalidad",
+    "en": "Jobs: the informality gap"
+   },
+   "narracion": {
+    "es": "{vuln_col} por ciento del empleo en Colombia es vulnerable; en ingreso alto es {vuln_hi}. El desempleo es {unemp_col} por ciento frente a {unemp_hi}. El recaudo tributario, en cambio, es similar: {tax_col} por ciento del producto.",
+    "en": "{vuln_col} percent of jobs in Colombia are vulnerable; in high-income economies it is {vuln_hi}. Unemployment is {unemp_col} percent against {unemp_hi}. Tax revenue, by contrast, is similar: {tax_col} percent of output."
+   },
+   "datos": {
+    "indicadores": [
+     "vuln",
+     "unemp",
+     "tax"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S2b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan simplifica impuestos para pequeñas empresas, baja el costo del primer empleo formal y conecta la formación con empleadores. La mezcla base le asigna {formalization_spend} por ciento del producto.",
+    "en": "The plan simplifies taxes for small firms, lowers the cost of the first formal hire and ties training to employers. The base mix gives it {formalization_spend} percent of output."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Impuestos simples",
+       "en": "Simpler taxes"
+      },
+      "t": {
+       "es": "Reglas sencillas para las pequeñas empresas.",
+       "en": "Simple rules for small firms."
+      }
+     },
+     {
+      "h": {
+       "es": "Primer empleo formal",
+       "en": "First formal hire"
+      },
+      "t": {
+       "es": "Bajar el costo de contratar por primera vez.",
+       "en": "Lower the cost of hiring for the first time."
+      }
+     },
+     {
+      "h": {
+       "es": "Formación con empleadores",
+       "en": "Training with employers"
+      },
+      "t": {
+       "es": "Capacitación ligada a vacantes reales.",
+       "en": "Training tied to real vacancies."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S2c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Es la palanca más rápida: primeros efectos hacia {formalization_first}. En su ruta principal, {formalization_share} por ciento del efecto llega a {formalization_reach} en cerca de {formalization_years} año. En el modelo actúa sobre empleo y pobreza más que sobre el ingreso nacional.",
+    "en": "It is the fastest lever: first effects around {formalization_first}. On its main route, {formalization_share} percent of the effect reaches {formalization_reach} in about {formalization_years} year. In the model it acts on jobs and poverty more than on national income."
+   },
+   "datos": {
+    "politica": "formalization"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Territorio: donde se concentra la pobreza",
+    "en": "Territory: where poverty concentrates"
+   },
+   "narracion": {
+    "es": "La pobreza monetaria nacional es {pov_now} por ciento, según el DANE, y pesa más en las regiones apartadas. Un dato del campo: la electricidad rural llega a {elec_col} por ciento de la población, frente a {elec_hi} en ingreso alto.",
+    "en": "National monetary poverty is {pov_now} percent, according to DANE, and it weighs more in remote regions. One rural figure: electricity reaches {elec_col} percent of the rural population, against {elec_hi} in high-income economies."
+   },
+   "datos": {
+    "indicadores": [
+     "elec"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S3b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan rural reúne títulos de tierra, riego, crédito y acceso a mercados para las regiones más pobres. La mezcla base le asigna {rural_spend} por ciento del producto.",
+    "en": "The rural plan brings together land titling, irrigation, credit and market access for the poorest regions. The base mix gives it {rural_spend} percent of output."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Títulos de tierra",
+       "en": "Land titling"
+      },
+      "t": {
+       "es": "Propiedad clara para invertir y pedir crédito.",
+       "en": "Clear ownership to invest and borrow."
+      }
+     },
+     {
+      "h": {
+       "es": "Riego",
+       "en": "Irrigation"
+      },
+      "t": {
+       "es": "Agua para producir todo el año.",
+       "en": "Water to produce all year."
+      }
+     },
+     {
+      "h": {
+       "es": "Crédito rural",
+       "en": "Rural credit"
+      },
+      "t": {
+       "es": "Financiación para pequeños productores.",
+       "en": "Finance for small producers."
+      }
+     },
+     {
+      "h": {
+       "es": "Acceso a mercados",
+       "en": "Market access"
+      },
+      "t": {
+       "es": "Vender mejor desde las regiones más pobres.",
+       "en": "Sell better from the poorest regions."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Su ruta es corta: {rural_share} por ciento del efecto llega al {rural_reach} en unos {rural_years} años. Por eso mueve más la pobreza que la productividad nacional: en el modelo, medio punto del producto aquí baja la pobreza de 2050 en {rural_pov} puntos.",
+    "en": "Its route is short: {rural_share} percent of the effect reaches {rural_reach} in about {rural_years} years. That is why it moves poverty more than national productivity: in the model, half a point of output here lowers poverty in 2050 by {rural_pov} points."
+   },
+   "datos": {
+    "politica": "rural"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "¿Cuál de estas palancas muestra efectos más pronto en el modelo?",
+    "en": "Which of these levers shows effects soonest in the model?"
+   },
+   "op": [
+    {
+     "es": "Educación",
+     "en": "Education"
+    },
+    {
+     "es": "Infraestructura",
+     "en": "Infrastructure"
+    },
+    {
+     "es": "Formalización del empleo",
+     "en": "Job formalisation"
+    }
+   ],
+   "ok": 2,
+   "porque": {
+    "es": "Actúa directamente sobre el empleo, con el retraso más corto del modelo.",
+    "en": "It acts directly on jobs, with the shortest delay in the model."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Empleo vulnerable",
+    "en": "Vulnerable employment"
+   },
+   "d": {
+    "es": "Trabajadores por cuenta propia y familiares sin remuneración.",
+    "en": "Own-account and unpaid family workers."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "El plan completo: mezcla, costo, orden y límites.",
+  "en": "The full plan: mix, cost, sequence and limits."
+ },
+ "tono": "didáctico"
+}

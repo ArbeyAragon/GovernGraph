@@ -1,0 +1,292 @@
+{
+ "id": "E04",
+ "modulo": 2,
+ "titulo": {
+  "es": "Plan para los cimientos: infraestructura y justicia",
+  "en": "A plan for the foundations: infrastructure and justice"
+ },
+ "objetivo": {
+  "es": "Ver cómo la infraestructura y el Estado de derecho llegan a la productividad por rutas distintas.",
+  "en": "See how infrastructure and the rule of law reach productivity by different routes."
+ },
+ "escenas": [
+  {
+   "id": "S1",
+   "plantilla": "titulo",
+   "texto": {
+    "es": "Los cimientos de la economía",
+    "en": "The foundations of the economy"
+   },
+   "narracion": {
+    "es": "El segundo bloque trabaja sobre los cimientos: lo que conecta al país y lo que da confianza para invertir. Una política construye obras; la otra, reglas que se cumplen.",
+    "en": "The second block works on the foundations: what connects the country and what gives confidence to invest. One policy builds works; the other builds rules that are kept."
+   }
+  },
+  {
+   "id": "S2a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Infraestructura: conectar para producir",
+    "en": "Infrastructure: connect to produce"
+   },
+   "narracion": {
+    "es": "El índice de desempeño logístico de Colombia es {lpi_col} sobre cinco; el de ingreso alto, {lpi_hi}. Usa internet {net_col} por ciento de la población, frente a {net_hi}. La electricidad rural llega a {elec_col} por ciento.",
+    "en": "Colombia's logistics performance index is {lpi_col} out of five; the high-income level is {lpi_hi}. {net_col} percent of people use the internet, against {net_hi}. Rural electricity reaches {elec_col} percent."
+   },
+   "datos": {
+    "indicadores": [
+     "lpi",
+     "net",
+     "elec"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S2b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan incluye vías terciarias, carga multimodal y puertos, conectividad rural y energía confiable. Son obras costosas y lentas; la mezcla base les asigna {infrastructure_spend} por ciento del producto.",
+    "en": "The plan includes tertiary roads, multimodal freight and ports, rural connectivity and reliable power. These works are costly and slow; the base mix gives them {infrastructure_spend} percent of output."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Vías terciarias",
+       "en": "Tertiary roads"
+      },
+      "t": {
+       "es": "Caminos que sacan la producción del campo.",
+       "en": "Roads that take farm output to market."
+      }
+     },
+     {
+      "h": {
+       "es": "Carga multimodal y puertos",
+       "en": "Multimodal freight and ports"
+      },
+      "t": {
+       "es": "Combinar río, tren y carretera para bajar costos.",
+       "en": "Combine river, rail and road to cut costs."
+      }
+     },
+     {
+      "h": {
+       "es": "Conectividad rural",
+       "en": "Rural connectivity"
+      },
+      "t": {
+       "es": "Internet donde hoy no llega.",
+       "en": "Internet where it does not reach today."
+      }
+     },
+     {
+      "h": {
+       "es": "Energía confiable",
+       "en": "Reliable power"
+      },
+      "t": {
+       "es": "Suministro estable para hogares y empresas.",
+       "en": "Stable supply for homes and firms."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S2c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Relate encuentra {infrastructure_routes} rutas: es la política con más caminos, porque además de la productividad alcanza la inclusión rural. En la ruta principal, {infrastructure_share} por ciento del efecto llega a {infrastructure_reach} en unos {infrastructure_years} años.",
+    "en": "Relate finds {infrastructure_routes} routes: it is the policy with the most paths, because besides productivity it reaches rural inclusion. On the main route, {infrastructure_share} percent of the effect reaches {infrastructure_reach} in about {infrastructure_years} years."
+   },
+   "datos": {
+    "politica": "infrastructure"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3a",
+   "plantilla": "brechas",
+   "texto": {
+    "es": "Justicia: confianza para invertir",
+    "en": "Justice: confidence to invest"
+   },
+   "narracion": {
+    "es": "La inversión en Colombia es {inv_col} por ciento del producto; en las economías de ingreso alto, {inv_hi}. En el modelo, la seguridad y la certeza jurídica actúan sobre esa cifra: reducen el riesgo de invertir.",
+    "en": "Investment in Colombia is {inv_col} percent of output; in high-income economies, {inv_hi}. In the model, security and legal certainty act on that figure: they lower the risk of investing."
+   },
+   "datos": {
+    "indicadores": [
+     "inv"
+    ]
+   },
+   "ref": [
+    {
+     "f": "wb",
+     "p": "World Bank Open Data"
+    }
+   ]
+  },
+  {
+   "id": "S3b",
+   "plantilla": "tarjetas",
+   "texto": {
+    "es": "Qué haría el plan de gobierno",
+    "en": "What the government plan would do"
+   },
+   "narracion": {
+    "es": "El plan propone presencia del Estado en los territorios, justicia más rápida, contratación abierta y auditorías anticorrupción. Es sobre todo reforma organizacional: la mezcla base le asigna {justice_spend} por ciento del producto.",
+    "en": "The plan proposes state presence in the territories, faster courts, open contracting and anti-corruption audits. It is mostly organisational reform: the base mix gives it {justice_spend} percent of output."
+   },
+   "datos": {
+    "items": [
+     {
+      "h": {
+       "es": "Presencia del Estado",
+       "en": "State presence"
+      },
+      "t": {
+       "es": "Servicios y seguridad en los territorios.",
+       "en": "Services and security in the territories."
+      }
+     },
+     {
+      "h": {
+       "es": "Justicia más rápida",
+       "en": "Faster courts"
+      },
+      "t": {
+       "es": "Procesos que se resuelven a tiempo.",
+       "en": "Cases resolved on time."
+      }
+     },
+     {
+      "h": {
+       "es": "Contratación abierta",
+       "en": "Open contracting"
+      },
+      "t": {
+       "es": "Compras públicas visibles para todos.",
+       "en": "Public purchases visible to everyone."
+      }
+     },
+     {
+      "h": {
+       "es": "Auditorías anticorrupción",
+       "en": "Anti-corruption audits"
+      },
+      "t": {
+       "es": "Control sobre el uso del dinero público.",
+       "en": "Control over the use of public money."
+      }
+     }
+    ],
+    "nota": {
+     "es": "Acciones descritas en el modelo. Sus efectos son supuestos.",
+     "en": "Actions described in the model. Their effects are assumptions."
+    }
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  },
+  {
+   "id": "S3c",
+   "plantilla": "politica",
+   "texto": {
+    "es": "Cómo viaja por el gemelo",
+    "en": "How it travels through the twin"
+   },
+   "narracion": {
+    "es": "Esta política no toca la productividad de forma directa. Su ruta pasa por la inversión privada: {justice_share} por ciento del efecto llega a {justice_reach} en unos {justice_years} años. Relate encuentra {justice_routes} rutas en total.",
+    "en": "This policy does not touch productivity directly. Its route passes through private investment: {justice_share} percent of the effect reaches {justice_reach} in about {justice_years} years. Relate finds {justice_routes} routes in total."
+   },
+   "datos": {
+    "politica": "justice"
+   },
+   "ref": [
+    {
+     "f": "model",
+     "p": "docs/MODEL.md"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "p": {
+    "es": "En el modelo, ¿por dónde llega la política de justicia a la productividad?",
+    "en": "In the model, how does justice policy reach productivity?"
+   },
+   "op": [
+    {
+     "es": "A través de la inversión privada",
+     "en": "Through private investment"
+    },
+    {
+     "es": "A través de la educación",
+     "en": "Through education"
+    },
+    {
+     "es": "No llega",
+     "en": "It does not"
+    }
+   ],
+   "ok": 0,
+   "porque": {
+    "es": "La certeza jurídica baja el riesgo de invertir; más capital por trabajador eleva la productividad.",
+    "en": "Legal certainty lowers investment risk; more capital per worker raises productivity."
+   }
+  }
+ ],
+ "glosario": [
+  {
+   "t": {
+    "es": "Formación bruta de capital",
+    "en": "Gross capital formation"
+   },
+   "d": {
+    "es": "Inversión en máquinas, edificios y obras, como porcentaje del producto.",
+    "en": "Investment in machines, buildings and works, as a share of output."
+   }
+  }
+ ],
+ "siguiente": {
+  "es": "Tercer bloque: empleo formal y territorio.",
+  "en": "Third block: formal jobs and territory."
+ },
+ "tono": "didáctico"
+}

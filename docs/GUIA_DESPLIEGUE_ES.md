@@ -84,3 +84,15 @@ Usa `docs/DEVPOST_SUBMISSION.md` (en inglés, listo para copiar). En Devpost: *E
 ## 6. Sobre el análisis conceptual (cadena educación → empleo → recaudo)
 
 Es buena dirección para la sección *What's next* del envío, pero **no cargues al grafo cifras sin fuente primaria verificada** (OCDE 2026, PISA, informalidad DANE): cada dato debe tener URL, página, fecha y unidad, como exige `CLAUDE.md`. Para la hackathon, preséntalo como hoja de ruta, y el grafo causal como "mecanismos plausibles, no cuantificados".
+
+## Videos y curso (actualizado 2026-12-11)
+
+- Video del pitch para Devpost (1 min 57 s): `videos/governgraph-pitch.mp4`, publicado en YouTube como oculto: https://youtu.be/ugJP5Cco28E (ya pegado en Devpost).
+- Otros videos: `videos/governgraph-architecture.mp4` (arquitectura paso a paso) y `videos/governgraph-policies.mp4` (las seis políticas).
+- Curso *Colombia como gemelo digital*, seis episodios en español e inglés: `videos/course/es/`, `videos/course/en/` y un video completo por idioma en `videos/course/`. Los guiones están en `course/` con la misma estructura de CAMPUS (curso.json, episodios/EXX.json con objetivo, escenas, quiz, glosario y siguiente).
+- Para regenerarlos: `.venv/bin/python build_video.py pitch architecture policies course` (usa las voces de Kokoro-82M instaladas con CAMPUS, o las de macOS si no están; Chrome sin ventana y FFmpeg; no hay servicios pagos).
+- Vista paso a paso en el navegador: `http://127.0.0.1:8765/explainer.html?video=E01&lang=es`.
+
+## Estado del envío en Devpost (2026-12-11)
+
+Borrador creado en https://devpost.com/software/governgraph con nombre, lema, miniatura, historia, etiquetas, enlace al repositorio, ocho imágenes con descripción y la información adicional (modo de Relate: archivo único, `data/governgraph.rl`). Falta: marcar la casilla de confirmación en *Additional info*, aceptar los términos y pulsar *Submit project*. En GitHub falta agregar los temas `relate` y `relate-neo4j-hackathon` (engranaje de *About*).

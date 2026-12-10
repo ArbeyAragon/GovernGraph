@@ -69,3 +69,40 @@ class GraphTests(unittest.TestCase):
   self.assertEqual(rows[0]['steps'],['Learning from early childhood','Human capital','Productivity']);self.assertAlmostEqual(rows[0]['transmission'],0.35)
  def test_read_only(self):
   with self.assertRaises(Exception):self.con.execute('CREATE (:Hack)').consume()
+
+
+class StoryTests(unittest.TestCase):
+    """Explainer videos and the bilingual course read their numbers from the graph."""
+
+    @classmethod
+    def setUpClass(cls):
+        try: import relate  # noqa: F401
+        except ImportError: raise unittest.SkipTest('relate-db not installed')
+        import app; cls.app = app
+        cls.con = app.build_graph(); cls.data = {n: app.run_cypher(cls.con, q)['rows'] for n, q in app.QUERIES.items()}
+
+    @classmethod
+    def tearDownClass(cls): cls.con.close()
+
+    def test_storyboards_have_narration(self):
+        for video in ('pitch', 'architecture', 'policies'):
+            scenes = self.app.storyboard(self.con, self.data, video)['scenes']
+            self.assertTrue(scenes and all(s['narration'] and s['kind'] for s in scenes))
+
+    def test_use_case_queries_run(self):
+        for key in ('impact', 'root_cause', 'recommend'):
+            self.assertTrue(self.app.run_cypher(self.con, self.app.EXPLORE[key]['cypher'])['rows'])
+
+    def test_course_fills_every_marker_in_both_languages(self):
+        import json, re
+        curso = json.loads((self.app.COURSE / 'curso.json').read_text())
+        self.assertEqual(curso['idiomas'], ['es', 'en'])
+        for ep in curso['episodios']:
+            for lang in curso['idiomas']:
+                story = self.app.course_story(self.con, self.data, ep, lang)
+                self.assertIsNone(re.search(r'\{\w+\}', ' '.join(s['narration'] + s['title'] for s in story['scenes'])), ep + lang)
+                self.assertNotIn('"es":', json.dumps(story, ensure_ascii=False))  # every bilingual text resolved to one language
+                self.assertEqual(story['scenes'][-1]['kind'], 'quiz')
+
+    def test_course_rejects_unknown_episode(self):
+        with self.assertRaises(ValueError): self.app.course_story(self.con, self.data, 'E99', 'en')

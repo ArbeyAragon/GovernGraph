@@ -7,7 +7,7 @@
 let target = '/';
 try {
   const url = new URL(new URLSearchParams(location.search).get('u') || '/', location.origin);
-  if (url.origin === location.origin) target = url.pathname + url.search + url.hash;
+  if (url.origin === location.origin && !/^[\/\\]{2}/.test(url.pathname)) target = url.href;
 } catch (e) { /* keep the home page */ }
 document.getElementById('f').src = target;
 </script></body></html>
