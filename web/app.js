@@ -14,7 +14,7 @@ async function api(url, body) {
   return d;
 }
 
-let D, TWIN, SIM, selectedPolicy;
+let D, TWIN, SIM, selectedPolicy, ASK = new URLSearchParams(location.search).get('ask');
 
 /* ------------------------------------------------------------ policy twin */
 const MIXES = {
@@ -299,7 +299,7 @@ async function buildExplorer() {
     for (const [key, q] of Object.entries(qs)) {
       const b = el('button', q.title); b.type = 'button';
       b.onclick = async () => { press(b); $('why').textContent = q.why; try { showResult(await api('/api/explore?q=' + encodeURIComponent(key))); } catch (e) { showError(e); } };
-      $('presets').append(b); if (first) { first = false; b.click(); }
+      $('presets').append(b); if (ASK ? key === ASK : first) { first = false; b.click(); }
     }
   } catch (e) { $('why').textContent = e.message; $('cypher').hidden = true; }
   $('run').onclick = async () => { press(null); $('why').textContent = 'Your query, run read-only on Relate.'; $('cypher').hidden = false; try { showResult(await api('/api/cypher', { query: $('console').value })); } catch (e) { $('cypher').textContent = $('console').value; showError(e); } };
@@ -327,5 +327,14 @@ async function init() {
   $('factLine').textContent = usd(TWIN.model.threshold.value);
   buildLevers(); runSim(); buildMechanism(); renderGaps(); drawSankey(); renderPoverty(); renderSources(); buildExplorer();
   $('year').onchange = renderPoverty;
+  // deep links: ?flow=<id> selects a budget stream, ?ask=<question> runs an explorer question
+  const q = new URLSearchParams(location.search);
+  if (q.get('flow')) { const f = D.flows.find(f => f.id === q.get('flow')); if (f) showFlow(f); }
+  if (q.get('ask')) ASK = q.get('ask');
+  // content above a section arrives after load, so land on the requested section again once it has settled
+  if (location.hash && (q.has('flow') || q.has('ask') || q.has('shot'))) {
+    const land = () => { const t = document.querySelector(location.hash); if (t) { document.documentElement.style.scrollBehavior = 'auto'; t.scrollIntoView(); } };
+    land(); setTimeout(land, 500); setTimeout(land, 1500);
+  }
 }
 init().catch(e => { const eng = $('engine'); eng.textContent = 'Could not load data: ' + e.message; eng.classList.add('off'); });

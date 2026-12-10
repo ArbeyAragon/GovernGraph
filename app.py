@@ -1,7 +1,7 @@
 """GovernGraph: free, local, evidence-first fiscal graph and policy twin on Relate."""
 import argparse, hashlib, json, math, threading, webbrowser
 from pathlib import Path
-from http.server import SimpleHTTPRequestHandler, HTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent
@@ -43,10 +43,8 @@ def build_graph():
     import relate
     tag = hashlib.sha256(b''.join((DATA / (n + '.json')).read_bytes() for n in SEED_FILES)).hexdigest()[:12]
     store = DATA / ('govern-' + tag + '.rl')  # disposable, derived from seeds; never the user's other files
-    con = relate.connect(str(store))
-    try:
-        if not con.execute('MATCH (s:Source) RETURN count(s) AS n').single()['n']:
-            seed_graph(con)
+
+    def verify(con):
         for name, q in QUERIES.items():
             if len(con.execute(q).fetchall()) != len(load(name)):
                 raise RuntimeError('Graph record count mismatch: ' + name)
@@ -54,6 +52,17 @@ def build_graph():
         for name in ('capabilities', 'policies', 'links'):
             if len(con.execute(MODEL_QUERIES[name]).fetchall()) != len(m[name]):
                 raise RuntimeError('Graph model mismatch: ' + name)
+
+    if store.exists():  # already built: several read-only processes can share one store
+        try:
+            con = relate.connect(str(store), read_only=True); verify(con); return con
+        except Exception:
+            pass  # incomplete or locked by a writer: fall through and (re)build
+    con = relate.connect(str(store))
+    try:
+        if not con.execute('MATCH (s:Source) RETURN count(s) AS n').single()['n']:
+            seed_graph(con)
+        verify(con)
     finally:
         con.close()
     # Read-only: Relate itself rejects writes, which keeps the Cypher console safe.
@@ -98,6 +107,12 @@ EXPLORE = {
                      'cypher': PATHS.replace('$id', "'education'")},
     'assumptions': {'title': 'Model assumptions', 'why': 'Mechanism links are assumptions stored in the graph, never presented as measured effects.',
                     'cypher': 'MATCH (a:Capability)-[d:DRIVES]->(b:Capability) RETURN a.name AS cause, b.name AS effect, d.strength AS strength, d.lag AS lag_years, d.status AS status, d.rationale AS rationale ORDER BY d.position'},
+    'impact': {'title': 'Impact analysis: if infrastructure stalls', 'why': 'Digital-twin dependency analysis: everything downstream of one capability, how far away it is and how much of the change reaches it.',
+               'cypher': "MATCH path=(c:Capability {id:'infrastructure'})-[:DRIVES*1..5]->(d:Capability) RETURN d.name AS affected, min(length(path)) AS hops_away, count(path) AS routes, round(max(reduce(w = 1.0, r IN relationships(path) | w * r.strength))*100)/100 AS strongest_transmission ORDER BY hops_away, affected"},
+    'root_cause': {'title': 'Root cause: what feeds household income', 'why': 'Upstream traversal from an outcome back to every policy that can reach it, adding up all routes.',
+                   'cypher': "MATCH path=(p:Policy)-[:TARGETS|DRIVES*1..6]->(o:Capability {id:'household_income'}) RETURN p.name AS policy, count(path) AS routes, round(sum(reduce(w = 1.0, r IN relationships(path) | w * coalesce(r.strength, 1.0)))*100)/100 AS total_transmission ORDER BY total_transmission DESC"},
+    'recommend': {'title': 'Recommendation: where the gap is widest', 'why': 'Joins each policy to the official indicators of the capability it targets and ranks by how far Colombia is from the high-income level. Observed data only, no model assumptions.',
+                  'cypher': "MATCH (p:Policy)-[:TARGETS]->(c:Capability)<-[:MEASURES]-(i:Indicator), (:Economy {id:'COL'})-[:REPORTS]->(a:IndicatorValue {kind:'latest'})-[:OF]->(i)<-[:OF]-(b:IndicatorValue {kind:'latest'})<-[:REPORTS]-(:Economy {id:'XD'}) WITH p, c, i, CASE WHEN i.higher_is_better THEN a.value / b.value ELSE b.value / a.value END AS reached RETURN p.name AS policy, c.name AS capability, round(avg(reached)*100) AS pct_of_high_income_level, count(i) AS indicators ORDER BY pct_of_high_income_level"},
     'derived': {'title': 'Derived budget values', 'why': 'Accounting bridges the platform computes and labels; never shown as collected revenue.',
                 'cypher': "MATCH (a:Account)-[:FUNDS]->(f:Flow)-[:DESTINATION]->(b:Account) WHERE f.status STARTS WITH 'derived' RETURN f.id AS flow, a.name AS origin, b.name AS destination, f.amount_cop AS amount_cop, f.status AS status"},
     'coverage': {'title': 'Sources and data gaps', 'why': 'Which official sources back facts today and which are catalogued but not yet imported.',
@@ -232,6 +247,70 @@ def simulate(model, facts, body):
     return out
 
 
+def storyboard(con, data, video):
+    """Scenes for the step-by-step explainer and the generated videos. Every number is read from the graph now."""
+    model = get_model(con); facts = baseline_facts(data['indicators'], data['needs']); sim = simulate(model, facts, {})
+    q = lambda key: run_cypher(con, EXPLORE[key]['cypher'])['rows']
+    schema, audit, coverage = q('schema'), q('audit'), q('coverage')
+    nodes = sum(r['nodes'] for r in schema); facts_n = sum(r['facts'] for r in audit); missing = sum(r['without_source'] for r in audit)
+    at = lambda run, key: run[key][run['years'].index(2050)]
+    base_y, scen_y = sim['baseline']['crossing_year'], sim['scenario']['crossing_year']
+    thr = model['threshold']['value']; rank = {r['id']: r for r in sim['ranking']}
+    arch = {'sources': [r for r in coverage if r['facts'] > 0 and r['source'] != 'model'], 'schema': schema, 'nodes': nodes, 'facts': facts_n, 'missing': missing,
+            'policies': len(model['policies']), 'links': len(model['links'])}
+    result = {'facts': facts, 'threshold': thr, 'baseline': sim['baseline'], 'scenario': sim['scenario'], 'low': sim['low'], 'high': sim['high'],
+              'poverty_base': at(sim['baseline'], 'poverty'), 'poverty_mix': at(sim['scenario'], 'poverty')}
+
+    def policy_scene(p, lead):
+        paths = run_cypher(con, PATHS, {'id': p['id']})['rows']; best = paths[0]; r = rank[p['id']]
+        gain = (f"Half a percent of GDP here adds {r['gni_gain_2050']} dollars per person by 2050." if r['gni_gain_2050'] > 0
+                else f"In this model it acts on jobs and poverty, not on national income: poverty in 2050 is {abs(r['poverty_change_2050'])} points lower.")
+        return {'kind': 'policy', 'title': p['name'], 'data': {'model': model, 'policy': p['id'], 'paths': paths[:3], 'rank': r},
+                'narration': f"{lead}{p['name']}. {p['plain']} First effects around {r['first_effect_year']}. Relate finds {len(paths)} routes through the graph. "
+                             f"On the strongest, {round(best['transmission']*100)} percent of the effect reaches {best['reaches'].lower()} after about {best['years_to_arrive']} years. {gain}"}
+
+    problem = {'kind': 'problem', 'title': 'When does Colombia become a high-income country?', 'data': result,
+               'narration': f"Colombia earns {facts['gni']:,.0f} dollars per person. The World Bank's high-income line is {thr:,.0f}. At the pace of the last decade, Colombia does not cross it until {base_y}."}
+    a_steps = [
+        ('Start from official public data', f"It starts with official public data: the World Bank, Colombia's statistics office, the national budget decree and the tax authority."),
+        ('One Relate graph, embedded', f"Everything is loaded into one Relate graph: {nodes} nodes in a single file, embedded in Python. No server, no account, no keys."),
+        ('Cypher, read-only', "The app reopens the graph read-only and reads everything with Cypher. Relate itself rejects any write."),
+        ('The policy twin reads the graph', f"The policy twin reads its own model from the graph: {len(model['policies'])} policies and {len(model['links'])} cause and effect links, each with a strength and a delay."),
+        ('An interface anyone can question', "The interface turns those answers into a simulator, a budget map and an open Cypher console."),
+    ]
+    arch_scene = lambda i: {'kind': 'architecture', 'title': a_steps[i][0], 'data': {**arch, 'step': i + 1}, 'narration': a_steps[i][1]}
+    provenance = {'kind': 'provenance', 'title': 'No source, no number', 'data': arch,
+                  'narration': f"Every fact must link to its source through an evidenced-by relationship. A Cypher audit checks all {facts_n} facts for a missing source. It finds {missing if missing else 'none'}."}
+    result_scene = {'kind': 'result', 'title': 'What the policy mix changes', 'data': result,
+                    'narration': f"With a balanced package of {sim['scenario']['cost']:g} percent of GDP a year, the crossing moves from {base_y} to {scen_y}, and poverty in 2050 falls from {result['poverty_base']:g} to {result['poverty_mix']:g} percent. It is a model with visible assumptions, not a forecast."}
+    usecases = {'kind': 'usecases', 'title': 'Graph patterns from Neo4j use cases, applied to a country', 'data': {},
+                'narration': "The same graph covers patterns Neo4j names across its use cases: public sector decisions, a digital twin with impact analysis, lineage from every number to its document, and recommendations from observed gaps."}
+    close = {'kind': 'close', 'title': 'GovernGraph', 'data': result,
+             'narration': "GovernGraph. Evidence and mechanism in one open-source graph, built on Relate."}
+    app_scene = lambda title, url, text: {'kind': 'app', 'title': title, 'data': {'url': url}, 'narration': text}
+    pol = model['policies']
+    if video == 'architecture':
+        scenes = [problem] + [arch_scene(i) for i in range(5)] + [provenance, usecases, close]
+    elif video == 'policies':
+        scenes = [problem] + [policy_scene(p, '') for p in pol] + [result_scene, close]
+    else:  # the two-minute pitch
+        scenes = [
+            problem,
+            app_scene('A policy twin for Colombia', '/?shot=1#simulator', "GovernGraph is a policy twin for Colombia. Move six policy levers and see how that date changes, with every assumption visible."),
+            {**arch_scene(1), 'narration': a_steps[0][1] + ' ' + a_steps[1][1]},
+            provenance,
+            {**arch_scene(3)},
+            policy_scene(pol[0], 'Take one policy. '),
+            result_scene,
+            app_scene('Follow public money', '/?flow=investment#sankey', "The same graph follows public money. Select any stream of the national budget and trace it to the decree it comes from."),
+            app_scene('Ask the graph', '/?ask=impact#presets', "And anyone can question the graph with a read-only Cypher console. Here: if infrastructure stalls, what else is affected?"),
+            close,
+        ]
+        scenes[5]['narration'] = (f"Take one policy: education. Relate finds every route to household income with a variable-length traversal. "
+                                  f"{round(scenes[5]['data']['paths'][0]['transmission']*100)} percent of the effect reaches productivity, after about {scenes[5]['data']['paths'][0]['years_to_arrive']} years.")
+    return {'video': video, 'scenes': scenes}
+
+
 def report(data):
     f = data['flows']; n = data['needs']; tax = data['tax'][0]
     total = sum(x['amount_cop'] for x in f if x['destination'] == 'Initial national budget')
@@ -256,14 +335,44 @@ def main():
     ap.add_argument('--no-browser', action='store_true'); ap.add_argument('--parquet', action='store_true')
     args = ap.parse_args()
     if args.parquet: export_parquet()
-    con = None if args.preview else build_graph()
-    lock = threading.Lock()
+    # Relate connections are thread-affine: open the graph and run every query on one dedicated thread,
+    # while the HTTP server stays multi-threaded so an idle browser socket cannot block the app.
+    from concurrent.futures import ThreadPoolExecutor
+    graph_thread = ThreadPoolExecutor(max_workers=1)
+    con = None if args.preview else graph_thread.submit(build_graph).result()
     allowed_hosts = {f'127.0.0.1:{args.port}', f'localhost:{args.port}'}
+    no_graph = (503, {'error': 'The graph explorer needs full mode with Relate. Start the app with ./run.sh (without --preview).'})
 
     def getdata():
         if con is None:
             return {**{n: load(n) for n in QUERIES}, 'engine': 'Static preview, not Relate', 'live': False}
         return {**{n: run_cypher(con, q)['rows'] for n, q in QUERIES.items()}, 'engine': 'Relate, live Cypher queries', 'live': True}
+
+    def api_get(path, qs):
+        one = lambda k: qs.get(k, [''])[0]
+        if path == '/api/data': return 200, getdata()
+        if path == '/api/report': return 200, {'script': report(getdata())}
+        if path == '/api/twin':
+            d = getdata()
+            return 200, {'model': get_model(con), 'facts': baseline_facts(d['indicators'], d['needs']), 'live': con is not None, 'cypher': MODEL_QUERIES}
+        if path in ('/api/paths', '/api/explore', '/api/trace', '/api/storyboard') and con is None: return no_graph
+        if path == '/api/paths': return 200, run_cypher(con, PATHS, {'id': one('id')})
+        if path == '/api/trace': return 200, run_cypher(con, TRACE, {'id': one('id')})
+        if path == '/api/storyboard': return 200, storyboard(con, getdata(), one('video') or 'pitch')
+        if path == '/api/explore':
+            key = one('q')
+            if key == '': return 200, EXPLORE
+            if key not in EXPLORE: return 404, {'error': 'Unknown question'}
+            return 200, {**run_cypher(con, EXPLORE[key]['cypher']), 'title': EXPLORE[key]['title'], 'why': EXPLORE[key]['why']}
+        return 404, {'error': 'Not found'}
+
+    def api_post(path, body):
+        if path == '/api/simulate':
+            d = getdata(); return 200, simulate(get_model(con), baseline_facts(d['indicators'], d['needs']), body)
+        if con is None: return no_graph
+        q = (body.get('query') or '').strip()
+        if not q: return 400, {'error': 'Write a Cypher query first.'}
+        return 200, run_cypher(con, q)
 
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw): super().__init__(*a, directory=str(ROOT / 'web'), **kw)
@@ -284,35 +393,12 @@ def main():
                 self.reply(403, {'error': 'Forbidden origin'}); return False
             return True
 
-        def need_graph(self):
-            if con is None:
-                self.reply(503, {'error': 'The graph explorer needs full mode with Relate. Start the app with ./run.sh (without --preview).'}); return False
-            return True
-
         def do_GET(self):
-            u = urlparse(self.path); qs = parse_qs(u.query)
+            u = urlparse(self.path)
             if not u.path.startswith('/api/'): return super().do_GET()
             if not self.local_only(): return
-            try:
-                with lock:
-                    if u.path == '/api/data': self.reply(200, getdata())
-                    elif u.path == '/api/report': self.reply(200, {'script': report(getdata())})
-                    elif u.path == '/api/twin':
-                        d = getdata(); m = get_model(con)
-                        self.reply(200, {'model': m, 'facts': baseline_facts(d['indicators'], d['needs']), 'live': con is not None, 'cypher': MODEL_QUERIES})
-                    elif u.path == '/api/paths':
-                        if self.need_graph(): self.reply(200, run_cypher(con, PATHS, {'id': qs.get('id', [''])[0]}))
-                    elif u.path == '/api/explore':
-                        if not self.need_graph(): return
-                        key = qs.get('q', [''])[0]
-                        if key == '': self.reply(200, EXPLORE)
-                        elif key not in EXPLORE: self.reply(404, {'error': 'Unknown question'})
-                        else: self.reply(200, {**run_cypher(con, EXPLORE[key]['cypher']), 'title': EXPLORE[key]['title'], 'why': EXPLORE[key]['why']})
-                    elif u.path == '/api/trace':
-                        if self.need_graph(): self.reply(200, run_cypher(con, TRACE, {'id': qs.get('id', [''])[0]}))
-                    else: self.reply(404, {'error': 'Not found'})
-            except Exception as e:
-                self.reply(500, {'error': str(e)})
+            try: self.reply(*graph_thread.submit(api_get, u.path, parse_qs(u.query)).result())
+            except Exception as e: self.reply(500, {'error': str(e)})
 
         def do_POST(self):
             path = urlparse(self.path).path
@@ -323,25 +409,19 @@ def main():
             try:
                 n = int(self.headers.get('Content-Length') or 0)
                 if n > 8000: return self.reply(413, {'error': 'Request too long'})
-                body = json.loads(self.rfile.read(n) or b'{}')
-                with lock:
-                    if path == '/api/simulate':
-                        d = getdata(); self.reply(200, simulate(get_model(con), baseline_facts(d['indicators'], d['needs']), body))
-                    else:
-                        if not self.need_graph(): return
-                        q = (body.get('query') or '').strip()
-                        if not q: return self.reply(400, {'error': 'Write a Cypher query first.'})
-                        self.reply(200, run_cypher(con, q))
+                self.reply(*graph_thread.submit(api_post, path, json.loads(self.rfile.read(n) or b'{}')).result())
             except Exception as e:
                 self.reply(400, {'error': str(e)})
 
-    server = HTTPServer(('127.0.0.1', args.port), Handler); url = f'http://127.0.0.1:{args.port}'; print(url, flush=True)
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler); server.daemon_threads = True
+    url = f'http://127.0.0.1:{args.port}'; print(url, flush=True)
     if not args.no_browser: threading.Timer(.5, lambda: webbrowser.open(url)).start()
     try: server.serve_forever()
     except KeyboardInterrupt: pass
     finally:
         server.server_close()
-        if con: con.close()
+        if con: graph_thread.submit(con.close).result()
+        graph_thread.shutdown()
 
 
 if __name__ == '__main__': main()

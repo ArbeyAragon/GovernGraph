@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GovernGraph view</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style></head>
+<body><iframe id="f" title="GovernGraph app"></iframe>
+<script>
+// Shows one section of the app in a fixed frame (used for screenshots). Only same-site paths are accepted.
+const u = new URLSearchParams(location.search).get('u') || '/';
+document.getElementById('f').src = /^\/[^\/\\]/.test(u) || u === '/' ? u : '/';
+</script></body></html>
