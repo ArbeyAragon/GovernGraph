@@ -11,3 +11,6 @@ secop,Colombia Compra Eficiente,SECOP II contracts,https://www.datos.gov.co/d/jb
 link,DNP,Projects and contracts,https://www.datos.gov.co/d/uwns-mbwd,Pending import
 terri,DNP,TerriData,https://terridata.dnp.gov.co/,Pending import
 pop,DANE,Population projections,https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion,Pending import
+wb,World Bank,"World Bank Open Data API (World Development Indicators), CC BY 4.0",https://data.worldbank.org/country/colombia,"Included: 15 indicators for Colombia, high-income and OECD aggregates; Colombia series 2010–2025"
+wbclass,World Bank,"World Bank Country and Lending Groups, fiscal year 2027",https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups,"Included: high-income threshold, GNI per capita above US$14,375 (2025 Atlas)"
+model,GovernGraph,Policy twin assumptions (docs/MODEL.md),https://github.com/ArbeyAragon/GovernGraph/blob/main/docs/MODEL.md,"Model assumptions: policy levers, mechanism links and elasticities. Not observed data"

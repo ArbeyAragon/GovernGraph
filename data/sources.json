@@ -1,86 +1,107 @@
 [
-  {
-    "id": "law",
-    "publisher": "Ministry of Finance",
-    "title": "Decree 1621 of 2024, articles 1–2",
-    "url": "https://www.pte.gov.co/documents/d/pte/decreto-no-1621-de-diciembre-30-de-2024?download=true",
-    "coverage": "Included: original 2025 revenue and appropriation"
-  },
-  {
-    "id": "dnp",
-    "publisher": "DNP",
-    "title": "2025 Q2 sector report, table 1",
-    "url": "https://colaboracion.dnp.gov.co/CDT/Inversiones%20y%20finanzas%20pblicas/Informes%20de%20Seguimiento%20Sectorial/2025%20II/informe_sistemaintegraldelaverdad_2trimestre2025.pdf",
-    "coverage": "Included: national spending by type, rounded to COP million"
-  },
-  {
-    "id": "dane",
-    "publisher": "DANE",
-    "title": "Monetary poverty 2025, pages 2 and 5",
-    "url": "https://www.dane.gov.co/files/operaciones/PM/cp-PM-2025.pdf",
-    "coverage": "Included: 23 city survey domains and national 2024–25 rates"
-  },
-  {
-    "id": "dian",
-    "publisher": "DIAN",
-    "title": "2025 management report, revenue section",
-    "url": "https://www.dian.gov.co/atencionciudadano/Documents/Informe-de-Gestion-DIAN-2025-30012026.pdf",
-    "coverage": "Included: gross tax revenue total, rounded"
-  },
-  {
-    "id": "divipola",
-    "publisher": "DANE",
-    "title": "DIVIPOLA municipalities",
-    "url": "https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w",
-    "coverage": "Optional download from Mac"
-  },
-  {
-    "id": "ciffit",
-    "publisher": "DNP",
-    "title": "Territorial budget CUIPO",
-    "url": "https://ciffit.dnp.gov.co/CIFFIT/tablero-cuipo-entidad",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "sicodis",
-    "publisher": "DNP",
-    "title": "SGP and SGR allocations",
-    "url": "https://sicodis.dnp.gov.co/",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "projects",
-    "publisher": "DNP",
-    "title": "Investment projects",
-    "url": "https://mapainversiones.dnp.gov.co/",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "secop",
-    "publisher": "Colombia Compra Eficiente",
-    "title": "SECOP II contracts",
-    "url": "https://www.datos.gov.co/d/jbjy-vk9h",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "link",
-    "publisher": "DNP",
-    "title": "Projects and contracts",
-    "url": "https://www.datos.gov.co/d/uwns-mbwd",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "terri",
-    "publisher": "DNP",
-    "title": "TerriData",
-    "url": "https://terridata.dnp.gov.co/",
-    "coverage": "Pending import"
-  },
-  {
-    "id": "pop",
-    "publisher": "DANE",
-    "title": "Population projections",
-    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
-    "coverage": "Pending import"
-  }
+ {
+  "id": "law",
+  "publisher": "Ministry of Finance",
+  "title": "Decree 1621 of 2024, articles 1–2",
+  "url": "https://www.pte.gov.co/documents/d/pte/decreto-no-1621-de-diciembre-30-de-2024?download=true",
+  "coverage": "Included: original 2025 revenue and appropriation"
+ },
+ {
+  "id": "dnp",
+  "publisher": "DNP",
+  "title": "2025 Q2 sector report, table 1",
+  "url": "https://colaboracion.dnp.gov.co/CDT/Inversiones%20y%20finanzas%20pblicas/Informes%20de%20Seguimiento%20Sectorial/2025%20II/informe_sistemaintegraldelaverdad_2trimestre2025.pdf",
+  "coverage": "Included: national spending by type, rounded to COP million"
+ },
+ {
+  "id": "dane",
+  "publisher": "DANE",
+  "title": "Monetary poverty 2025, pages 2 and 5",
+  "url": "https://www.dane.gov.co/files/operaciones/PM/cp-PM-2025.pdf",
+  "coverage": "Included: 23 city survey domains and national 2024–25 rates"
+ },
+ {
+  "id": "dian",
+  "publisher": "DIAN",
+  "title": "2025 management report, revenue section",
+  "url": "https://www.dian.gov.co/atencionciudadano/Documents/Informe-de-Gestion-DIAN-2025-30012026.pdf",
+  "coverage": "Included: gross tax revenue total, rounded"
+ },
+ {
+  "id": "divipola",
+  "publisher": "DANE",
+  "title": "DIVIPOLA municipalities",
+  "url": "https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w",
+  "coverage": "Optional download from Mac"
+ },
+ {
+  "id": "ciffit",
+  "publisher": "DNP",
+  "title": "Territorial budget CUIPO",
+  "url": "https://ciffit.dnp.gov.co/CIFFIT/tablero-cuipo-entidad",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "sicodis",
+  "publisher": "DNP",
+  "title": "SGP and SGR allocations",
+  "url": "https://sicodis.dnp.gov.co/",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "projects",
+  "publisher": "DNP",
+  "title": "Investment projects",
+  "url": "https://mapainversiones.dnp.gov.co/",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "secop",
+  "publisher": "Colombia Compra Eficiente",
+  "title": "SECOP II contracts",
+  "url": "https://www.datos.gov.co/d/jbjy-vk9h",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "link",
+  "publisher": "DNP",
+  "title": "Projects and contracts",
+  "url": "https://www.datos.gov.co/d/uwns-mbwd",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "terri",
+  "publisher": "DNP",
+  "title": "TerriData",
+  "url": "https://terridata.dnp.gov.co/",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "pop",
+  "publisher": "DANE",
+  "title": "Population projections",
+  "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+  "coverage": "Pending import"
+ },
+ {
+  "id": "wb",
+  "publisher": "World Bank",
+  "title": "World Bank Open Data API (World Development Indicators), CC BY 4.0",
+  "url": "https://data.worldbank.org/country/colombia",
+  "coverage": "Included: 15 indicators for Colombia, high-income and OECD aggregates; Colombia series 2010–2025"
+ },
+ {
+  "id": "wbclass",
+  "publisher": "World Bank",
+  "title": "World Bank Country and Lending Groups, fiscal year 2027",
+  "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+  "coverage": "Included: high-income threshold, GNI per capita above US$14,375 (2025 Atlas)"
+ },
+ {
+  "id": "model",
+  "publisher": "GovernGraph",
+  "title": "Policy twin assumptions (docs/MODEL.md)",
+  "url": "https://github.com/ArbeyAragon/GovernGraph/blob/main/docs/MODEL.md",
+  "coverage": "Model assumptions: policy levers, mechanism links and elasticities. Not observed data"
+ }
 ]

@@ -1,137 +1,347 @@
-"""GovernGraph: free, local, evidence-first fiscal graph."""
-import argparse,json,os,sys,threading,webbrowser
+"""GovernGraph: free, local, evidence-first fiscal graph and policy twin on Relate."""
+import argparse, hashlib, json, math, threading, webbrowser
 from pathlib import Path
-from http.server import SimpleHTTPRequestHandler,HTTPServer
-from urllib.parse import urlparse,parse_qs
-ROOT=Path(__file__).resolve().parent
-DATA=ROOT/'data'
-def load(name): return json.loads((DATA/(name+'.json')).read_text())
-QUERIES={
- 'flows':'MATCH (a:Account)-[:FUNDS]->(f:Flow)-[:DESTINATION]->(b:Account), (f)-[:EVIDENCED_BY]->(s:Source) RETURN f.id AS id, a.name AS origin, b.name AS destination, f.amount_cop AS amount_cop, f.year AS year, f.stage AS stage, s.id AS source_id, f.status AS status ORDER BY id',
- 'needs':'MATCH (t:Territory)-[:HAS_OBSERVATION]->(n:Observation)-[:EVIDENCED_BY]->(s:Source) RETURN t.name AS territory, n.year AS year, n.indicator AS indicator, n.value AS value, n.unit AS unit, n.scope AS scope, s.id AS source_id ORDER BY year, territory',
- 'sources':'MATCH (s:Source) RETURN s.id AS id, s.publisher AS publisher, s.title AS title, s.url AS url, s.coverage AS coverage ORDER BY id',
- 'tax':'MATCH (n:TaxObservation)-[:EVIDENCED_BY]->(s:Source) RETURN n.year AS year,n.indicator AS indicator,n.value_cop AS value_cop,s.id AS source_id,n.status AS status',
-}
-def build_graph():
- import relate
- # Rebuild in a dedicated disposable store; never delete the user's other files.
- import hashlib
- tag=hashlib.sha256(b''.join((DATA/(n+'.json')).read_bytes() for n in QUERIES)).hexdigest()[:12]
- store=DATA/('govern-'+tag+'.rl')
- con=relate.connect(str(store))
- try:
-  existing=con.execute('MATCH (s:Source) RETURN count(s) AS n').single()['n']
-  if not existing:
-   for s in load('sources'):
-    con.execute('CREATE (:Source {id:$id,publisher:$publisher,title:$title,url:$url,coverage:$coverage})',s)
-   for f in load('flows'):
-    con.execute('MERGE (a:Account {name:$origin}) MERGE (b:Account {name:$destination}) CREATE (f:Flow {id:$id,amount_cop:$amount_cop,year:$year,stage:$stage,status:$status}) CREATE (a)-[:FUNDS]->(f)-[:DESTINATION]->(b) WITH f MATCH (s:Source {id:$source_id}) CREATE (f)-[:EVIDENCED_BY]->(s)',f)
-   for n in load('needs'):
-    con.execute('MERGE (t:Territory {name:$territory}) CREATE (n:Observation {year:$year,indicator:$indicator,value:$value,unit:$unit,scope:$scope}) CREATE (t)-[:HAS_OBSERVATION]->(n) WITH n MATCH (s:Source {id:$source_id}) CREATE (n)-[:EVIDENCED_BY]->(s)',n)
-   for n in load('tax'):
-    con.execute('CREATE (n:TaxObservation {year:$year,indicator:$indicator,value_cop:$value_cop,status:$status}) WITH n MATCH (s:Source {id:$source_id}) CREATE (n)-[:EVIDENCED_BY]->(s)',n)
-  # Verify that graph projections contain all bundled records.
-  for name,q in QUERIES.items():
-   if len(con.execute(q).fetchall()) != len(load(name)): raise RuntimeError('Graph record count mismatch: '+name)
- finally:
-  con.close()
- # Serve from a read-only connection: Relate itself rejects any write, which makes the
- # judge-facing Cypher console safe without parsing queries.
- return relate.connect(str(store),read_only=True)
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
 
-# Named, explainable graph questions shown in the Graph Explorer panel.
-EXPLORE={
- 'schema':{'title':'Graph schema: nodes per label','why':'What the Relate store contains.',
-  'cypher':'MATCH (n) RETURN labels(n)[0] AS label, count(*) AS nodes ORDER BY nodes DESC'},
- 'relationships':{'title':'Relationship types','why':'How facts, accounts, territories and sources connect.',
-  'cypher':'MATCH (a)-[r]->(b) RETURN labels(a)[0] AS from_label, type(r) AS relationship, labels(b)[0] AS to_label, count(*) AS edges ORDER BY edges DESC'},
- 'audit':{'title':'Provenance audit: facts without a source','why':'"No source, no number": every fact must reach a Source via EVIDENCED_BY.',
-  'cypher':'MATCH (n) WHERE n:Flow OR n:Observation OR n:TaxObservation OPTIONAL MATCH (n)-[:EVIDENCED_BY]->(s:Source) RETURN labels(n)[0] AS fact_type, count(n) AS facts, count(s) AS with_source, count(n)-count(s) AS without_source ORDER BY facts DESC'},
- 'derived':{'title':'Derived values (not observed money)','why':'Accounting bridges the platform computes and labels; never shown as collected revenue.',
-  'cypher':"MATCH (a:Account)-[:FUNDS]->(f:Flow)-[:DESTINATION]->(b:Account) WHERE f.status STARTS WITH 'derived' RETURN f.id AS flow, a.name AS origin, b.name AS destination, f.amount_cop AS amount_cop, f.status AS status"},
- 'coverage':{'title':'Source coverage and data gaps','why':'Which official sources back facts today and which are catalogued but not yet imported.',
-  'cypher':'MATCH (s:Source) OPTIONAL MATCH (s)<-[:EVIDENCED_BY]-(fact) RETURN s.id AS source, s.publisher AS publisher, count(fact) AS facts, CASE WHEN count(fact)=0 THEN \'gap: pending import\' ELSE \'in graph\' END AS state ORDER BY facts DESC, source'},
- 'poverty_change':{'title':'Poverty change 2024→2025 by territory','why':'Joins two observations of the same territory through the graph.',
-  'cypher':'MATCH (t:Territory)-[:HAS_OBSERVATION]->(a:Observation {year:2024}), (t)-[:HAS_OBSERVATION]->(b:Observation {year:2025}) WHERE a.indicator=b.indicator RETURN t.name AS territory, b.scope AS scope, a.value AS pct_2024, b.value AS pct_2025, round((b.value-a.value)*10)/10 AS change_pp ORDER BY change_pp DESC'},
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / 'data'
+
+
+def load(name):
+    return json.loads((DATA / (name + '.json')).read_text())
+
+
+# ---------------------------------------------------------------- graph projections
+# Every projection must reach a Source through EVIDENCED_BY: no source, no number.
+QUERIES = {
+    'flows': 'MATCH (a:Account)-[:FUNDS]->(f:Flow)-[:DESTINATION]->(b:Account), (f)-[:EVIDENCED_BY]->(s:Source) RETURN f.id AS id, a.name AS origin, b.name AS destination, f.amount_cop AS amount_cop, f.year AS year, f.stage AS stage, s.id AS source_id, f.status AS status ORDER BY id',
+    'needs': 'MATCH (t:Territory)-[:HAS_OBSERVATION]->(n:Observation)-[:EVIDENCED_BY]->(s:Source) RETURN t.name AS territory, n.year AS year, n.indicator AS indicator, n.value AS value, n.unit AS unit, n.scope AS scope, s.id AS source_id ORDER BY year, territory',
+    'sources': 'MATCH (s:Source) RETURN s.id AS id, s.publisher AS publisher, s.title AS title, s.url AS url, s.coverage AS coverage ORDER BY id',
+    'tax': 'MATCH (n:TaxObservation)-[:EVIDENCED_BY]->(s:Source) RETURN n.year AS year,n.indicator AS indicator,n.value_cop AS value_cop,s.id AS source_id,n.status AS status',
+    'indicators': 'MATCH (e:Economy)-[:REPORTS]->(v:IndicatorValue)-[:OF]->(i:Indicator), (v)-[:EVIDENCED_BY]->(s:Source) OPTIONAL MATCH (i)-[:MEASURES]->(c:Capability) RETURN v.id AS id, i.code AS code, i.name AS indicator, e.id AS economy_id, e.name AS economy, v.year AS year, v.value AS value, v.kind AS kind, coalesce(c.id, \'income\') AS capability, i.higher_is_better AS higher_is_better, s.id AS source_id, v.source_url AS source_url, v.source_updated AS source_updated, v.status AS status ORDER BY code, kind, economy_id, year',
 }
-TRACE=('MATCH path=(a:Account)-[:FUNDS]->(f:Flow {id:$id})-[:DESTINATION]->(b:Account), (f)-[:EVIDENCED_BY]->(s:Source) '
- 'OPTIONAL MATCH (s)<-[:EVIDENCED_BY]-(other) WHERE other<>f '
- 'RETURN a.name AS origin, f.id AS flow, f.amount_cop AS amount_cop, f.stage AS stage, f.status AS status, b.name AS destination, '
- 's.id AS source_id, s.title AS source_title, s.url AS source_url, length(path) AS hops, count(other) AS other_facts_from_same_source')
-MAX_ROWS=500
+# The policy twin's structure is also read from the graph.
+MODEL_QUERIES = {
+    'capabilities': 'MATCH (c:Capability) RETURN c.id AS id, c.name AS name, c.kind AS kind, c.plain AS plain ORDER BY c.position',
+    'policies': 'MATCH (p:Policy)-[:TARGETS]->(c:Capability), (p)-[:EVIDENCED_BY]->(s:Source) RETURN p.id AS id, p.name AS name, c.id AS target, p.effect AS effect, p.saturation AS saturation, p.lag AS lag, p.default_spend AS default_spend, p.plain AS plain, p.rationale AS rationale, s.id AS source_id ORDER BY p.position',
+    'links': 'MATCH (a:Capability)-[d:DRIVES]->(b:Capability) RETURN a.id AS `from`, b.id AS `to`, d.strength AS strength, d.lag AS lag, d.rationale AS rationale ORDER BY d.position',
+    'threshold': 'MATCH (t:Threshold)-[:EVIDENCED_BY]->(s:Source) RETURN t.id AS id, t.name AS name, t.value AS value, t.unit AS unit, t.fiscal_year AS fiscal_year, s.id AS source_id, t.status AS status',
+}
+PATHS = ('MATCH path=(p:Policy {id:$id})-[:TARGETS]->(:Capability)-[:DRIVES*0..5]->(o:Capability) '
+         "WHERE o.kind = 'outcome' OR o.id = 'productivity' "
+         'RETURN o.name AS reaches, [n IN nodes(path) | n.name] AS steps, length(path) AS hops, '
+         'reduce(w = 1.0, r IN relationships(path) | w * coalesce(r.strength, 1.0)) AS transmission, '
+         'reduce(l = p.lag, r IN relationships(path) | l + coalesce(r.lag, 0)) AS years_to_arrive '
+         'ORDER BY transmission DESC')
+
+SEED_FILES = ['flows', 'needs', 'sources', 'tax', 'indicators', 'model']
+
+
+def build_graph():
+    """Create the Relate store once per seed version, verify it, then reopen it read-only."""
+    import relate
+    tag = hashlib.sha256(b''.join((DATA / (n + '.json')).read_bytes() for n in SEED_FILES)).hexdigest()[:12]
+    store = DATA / ('govern-' + tag + '.rl')  # disposable, derived from seeds; never the user's other files
+    con = relate.connect(str(store))
+    try:
+        if not con.execute('MATCH (s:Source) RETURN count(s) AS n').single()['n']:
+            seed_graph(con)
+        for name, q in QUERIES.items():
+            if len(con.execute(q).fetchall()) != len(load(name)):
+                raise RuntimeError('Graph record count mismatch: ' + name)
+        m = load('model')
+        for name in ('capabilities', 'policies', 'links'):
+            if len(con.execute(MODEL_QUERIES[name]).fetchall()) != len(m[name]):
+                raise RuntimeError('Graph model mismatch: ' + name)
+    finally:
+        con.close()
+    # Read-only: Relate itself rejects writes, which keeps the Cypher console safe.
+    return relate.connect(str(store), read_only=True)
+
+
+def seed_graph(con):
+    for s in load('sources'):
+        con.execute('CREATE (:Source {id:$id,publisher:$publisher,title:$title,url:$url,coverage:$coverage})', s)
+    for f in load('flows'):
+        con.execute('MERGE (a:Account {name:$origin}) MERGE (b:Account {name:$destination}) CREATE (f:Flow {id:$id,amount_cop:$amount_cop,year:$year,stage:$stage,status:$status}) CREATE (a)-[:FUNDS]->(f)-[:DESTINATION]->(b) WITH f MATCH (s:Source {id:$source_id}) CREATE (f)-[:EVIDENCED_BY]->(s)', f)
+    for n in load('needs'):
+        con.execute('MERGE (t:Territory {name:$territory}) CREATE (n:Observation {year:$year,indicator:$indicator,value:$value,unit:$unit,scope:$scope}) CREATE (t)-[:HAS_OBSERVATION]->(n) WITH n MATCH (s:Source {id:$source_id}) CREATE (n)-[:EVIDENCED_BY]->(s)', n)
+    for n in load('tax'):
+        con.execute('CREATE (n:TaxObservation {year:$year,indicator:$indicator,value_cop:$value_cop,status:$status}) WITH n MATCH (s:Source {id:$source_id}) CREATE (n)-[:EVIDENCED_BY]->(s)', n)
+    m = load('model')
+    for i, c in enumerate(m['capabilities']):
+        con.execute('CREATE (:Capability {id:$id,name:$name,kind:$kind,plain:$plain,position:$position})', {**c, 'position': i})
+    for i, p in enumerate(m['policies']):
+        con.execute("MATCH (c:Capability {id:$target}), (s:Source {id:'model'}) CREATE (p:Policy {id:$id,name:$name,effect:$effect,saturation:$saturation,lag:$lag,default_spend:$default_spend,plain:$plain,rationale:$rationale,status:'assumption',position:$position}) CREATE (p)-[:TARGETS]->(c) CREATE (p)-[:EVIDENCED_BY]->(s)", {**p, 'position': i})
+    for i, l in enumerate(m['links']):
+        con.execute("MATCH (a:Capability {id:$from}), (b:Capability {id:$to}) CREATE (a)-[:DRIVES {strength:$strength,lag:$lag,rationale:$rationale,status:'assumption',source_id:'model',position:$position}]->(b)", {**l, 'position': i})
+    con.execute('MATCH (s:Source {id:$source_id}) CREATE (t:Threshold {id:$id,name:$name,value:$value,unit:$unit,fiscal_year:$fiscal_year,status:$status}) CREATE (t)-[:EVIDENCED_BY]->(s)', m['threshold'])
+    for r in load('indicators'):
+        con.execute('MERGE (e:Economy {id:$economy_id}) SET e.name=$economy MERGE (i:Indicator {code:$code}) SET i.name=$indicator, i.higher_is_better=$higher_is_better '
+                    'CREATE (v:IndicatorValue {id:$id,year:$year,value:$value,kind:$kind,source_url:$source_url,source_updated:$source_updated,status:$status}) '
+                    'CREATE (e)-[:REPORTS]->(v)-[:OF]->(i) WITH v, i MATCH (s:Source {id:$source_id}) CREATE (v)-[:EVIDENCED_BY]->(s) '
+                    'WITH i OPTIONAL MATCH (c:Capability {id:$capability}) FOREACH (x IN CASE WHEN c IS NULL THEN [] ELSE [c] END | MERGE (i)-[:MEASURES]->(x))', r)
+
+
+# ---------------------------------------------------------------- explorer
+EXPLORE = {
+    'schema': {'title': 'What is in the graph', 'why': 'Nodes per label in the Relate store.',
+               'cypher': 'MATCH (n) RETURN labels(n)[0] AS label, count(*) AS nodes ORDER BY nodes DESC'},
+    'relationships': {'title': 'How it connects', 'why': 'How facts, accounts, territories, policies and sources connect.',
+                      'cypher': 'MATCH (a)-[r]->(b) RETURN labels(a)[0] AS from_label, type(r) AS relationship, labels(b)[0] AS to_label, count(*) AS edges ORDER BY edges DESC'},
+    'audit': {'title': 'Facts without a source', 'why': 'No source, no number: every fact must reach a Source via EVIDENCED_BY. The last column must be 0.',
+              'cypher': 'MATCH (n) WHERE n:Flow OR n:Observation OR n:TaxObservation OR n:IndicatorValue OR n:Policy OR n:Threshold OPTIONAL MATCH (n)-[:EVIDENCED_BY]->(s:Source) RETURN labels(n)[0] AS fact_type, count(n) AS facts, count(s) AS with_source, count(n)-count(s) AS without_source ORDER BY facts DESC'},
+    'gaps': {'title': 'Colombia vs high-income economies', 'why': 'Latest World Bank value for each indicator, joined through the graph to the capability it measures.',
+             'cypher': "MATCH (:Economy {id:'COL'})-[:REPORTS]->(c:IndicatorValue {kind:'latest'})-[:OF]->(i:Indicator)<-[:OF]-(h:IndicatorValue {kind:'latest'})<-[:REPORTS]-(:Economy {id:'XD'}) OPTIONAL MATCH (i)-[:MEASURES]->(cap:Capability) RETURN coalesce(cap.name,'Income') AS capability, i.name AS indicator, c.value AS colombia, c.year AS col_year, h.value AS high_income, h.year AS hi_year ORDER BY capability, indicator"},
+    'policy_paths': {'title': 'How education reaches households', 'why': 'Variable-length traversal: every mechanism path from one policy lever to an outcome, with its assumed transmission and delay.',
+                     'cypher': PATHS.replace('$id', "'education'")},
+    'assumptions': {'title': 'Model assumptions', 'why': 'Mechanism links are assumptions stored in the graph, never presented as measured effects.',
+                    'cypher': 'MATCH (a:Capability)-[d:DRIVES]->(b:Capability) RETURN a.name AS cause, b.name AS effect, d.strength AS strength, d.lag AS lag_years, d.status AS status, d.rationale AS rationale ORDER BY d.position'},
+    'derived': {'title': 'Derived budget values', 'why': 'Accounting bridges the platform computes and labels; never shown as collected revenue.',
+                'cypher': "MATCH (a:Account)-[:FUNDS]->(f:Flow)-[:DESTINATION]->(b:Account) WHERE f.status STARTS WITH 'derived' RETURN f.id AS flow, a.name AS origin, b.name AS destination, f.amount_cop AS amount_cop, f.status AS status"},
+    'coverage': {'title': 'Sources and data gaps', 'why': 'Which official sources back facts today and which are catalogued but not yet imported.',
+                 'cypher': "MATCH (s:Source) OPTIONAL MATCH (s)<-[:EVIDENCED_BY]-(fact) RETURN s.id AS source, s.publisher AS publisher, count(fact) AS facts, CASE WHEN count(fact)=0 THEN 'gap: pending import' ELSE 'in graph' END AS state ORDER BY facts DESC, source"},
+    'poverty_change': {'title': 'Poverty change by city', 'why': 'Joins the 2024 and 2025 observations of each territory through the graph.',
+                       'cypher': 'MATCH (t:Territory)-[:HAS_OBSERVATION]->(a:Observation {year:2024}), (t)-[:HAS_OBSERVATION]->(b:Observation {year:2025}) WHERE a.indicator=b.indicator RETURN t.name AS territory, b.scope AS scope, a.value AS pct_2024, b.value AS pct_2025, round((b.value-a.value)*10)/10 AS change_pp ORDER BY change_pp DESC'},
+}
+TRACE = ('MATCH path=(a:Account)-[:FUNDS]->(f:Flow {id:$id})-[:DESTINATION]->(b:Account), (f)-[:EVIDENCED_BY]->(s:Source) '
+         'OPTIONAL MATCH (s)<-[:EVIDENCED_BY]-(other) WHERE other<>f '
+         'RETURN a.name AS origin, f.id AS flow, f.amount_cop AS amount_cop, f.stage AS stage, f.status AS status, b.name AS destination, '
+         's.id AS source_id, s.title AS source_title, s.url AS source_url, length(path) AS hops, count(other) AS other_facts_from_same_source')
+MAX_ROWS = 500
+
 
 def plain(v):
- """Turn Relate graph values into JSON-friendly structures."""
- kind=type(v).__name__
- if kind=='Node':return {'_labels':list(v.labels),**{k:plain(x) for k,x in v.properties.items()}}
- if kind=='Relationship':return {'_type':v.type,**{k:plain(x) for k,x in v.properties.items()}}
- if kind=='Path':return {'_path':[plain(n) for n in v.nodes],'_relationships':[r.type for r in v.relationships]}
- if isinstance(v,(list,tuple)):return [plain(x) for x in v]
- if isinstance(v,dict):return {k:plain(x) for k,x in v.items()}
- return v
+    """Turn Relate graph values into JSON-friendly structures."""
+    kind = type(v).__name__
+    if kind == 'Node': return {'_labels': list(v.labels), **{k: plain(x) for k, x in v.properties.items()}}
+    if kind == 'Relationship': return {'_type': v.type, **{k: plain(x) for k, x in v.properties.items()}}
+    if kind == 'Path': return {'_path': [plain(n) for n in v.nodes], '_relationships': [r.type for r in v.relationships]}
+    if isinstance(v, (list, tuple)): return [plain(x) for x in v]
+    if isinstance(v, dict): return {k: plain(x) for k, x in v.items()}
+    return v
 
-def run_cypher(con,query,params=None):
- rows=[]
- for r in con.execute(query,params or {}):
-  rows.append({k:plain(v) for k,v in dict(r).items()})
-  if len(rows)>=MAX_ROWS:break
- return {'cypher':query,'params':params or {},'rows':rows,'truncated':len(rows)>=MAX_ROWS}
+
+def run_cypher(con, query, params=None):
+    rows = []
+    for r in con.execute(query, params or {}):
+        rows.append({k: plain(v) for k, v in dict(r).items()})
+        if len(rows) >= MAX_ROWS: break
+    return {'cypher': query, 'params': params or {}, 'rows': rows, 'truncated': len(rows) >= MAX_ROWS}
+
+
+# ---------------------------------------------------------------- policy twin
+def get_model(con):
+    """The twin's structure: from Relate via Cypher in full mode, from the seed file in preview."""
+    seed = load('model')
+    if con is None:
+        m = {k: seed[k] for k in ('capabilities', 'policies', 'links')}
+        m['threshold'] = seed['threshold']
+    else:
+        m = {k: run_cypher(con, q)['rows'] for k, q in MODEL_QUERIES.items()}
+        m['threshold'] = m['threshold'][0]
+    m['defaults'] = seed['defaults']
+    return m
+
+
+def baseline_facts(indicators, needs):
+    """Observed starting points, each traceable to an official source."""
+    col = [r for r in indicators if r['economy_id'] == 'COL']
+    latest = lambda code: next(r for r in col if r['code'] == code and r['kind'] == 'latest')
+    growth = [r for r in col if r['code'] == 'NY.GDP.PCAP.KD.ZG' and r['kind'] == 'series' and 2015 <= r['year'] <= 2025]
+    hi_vuln = next(r for r in indicators if r['economy_id'] == 'XD' and r['code'] == 'SL.EMP.VULN.ZS' and r['kind'] == 'latest')
+    pov = next(r for r in needs if r['territory'] == 'Colombia' and r['year'] == 2025)
+    return {
+        'gni': latest('NY.GNP.PCAP.CD')['value'], 'gni_year': latest('NY.GNP.PCAP.CD')['year'],
+        'base_growth': round(sum(r['value'] for r in growth) / len(growth), 2), 'base_growth_window': '2015–2025',
+        'poverty': pov['value'], 'vulnerable': latest('SL.EMP.VULN.ZS')['value'], 'vulnerable_floor': hi_vuln['value'],
+        'tax_ratio': latest('GC.TAX.TOTL.GD.ZS')['value'],
+        'history': sorted(({'year': r['year'], 'value': r['value']} for r in col if r['code'] == 'NY.GNP.PCAP.CD' and r['kind'] == 'series'), key=lambda r: r['year']),
+    }
+
+
+def topo_order(caps, links):
+    order, placed, ids = [], set(), [c['id'] for c in caps]
+    while len(order) < len(ids):
+        ready = [c for c in ids if c not in placed and all(l['from'] in placed for l in links if l['to'] == c)]
+        if not ready: raise RuntimeError('Mechanism graph has a cycle')
+        order += ready; placed |= set(ready)
+    return order
+
+
+def project(model, facts, spend, params, scale):
+    """One deterministic run. Growth rates are decimals per year; year 0 is the last observed year."""
+    d = model['defaults']
+    years = list(range(d['start_year'], d['end_year'] + 1)); T = len(years)
+    base = params['base_growth'] / 100
+    g = {c['id']: [0.0] * T for c in model['capabilities']}
+    for cap in topo_order(model['capabilities'], model['links']):
+        for t in range(1, T):
+            v = 0.0
+            for p in model['policies']:
+                if p['target'] == cap and t > p['lag']:  # diminishing returns to spending
+                    v += p['effect'] * scale * (1 - math.exp(-spend.get(p['id'], 0) / p['saturation']))
+            for l in model['links']:
+                if l['to'] == cap and t - l['lag'] >= 1:
+                    v += l['strength'] * g[l['from']][t - l['lag']]
+            g[cap][t] = v
+    gni, pov, vul, tax = [facts['gni']], [facts['poverty']], [facts['vulnerable']], [1.0]
+    for t in range(1, T):
+        gni.append(gni[-1] * (1 + base + g['productivity'][t]))
+        pov.append(max(3.0, pov[-1] * (1 - params['poverty_elasticity'] * (base + g['household_income'][t]))))
+        vul.append(max(facts['vulnerable_floor'], vul[-1] * (1 - d['formalization_elasticity'] * g['formal_employment'][t])))
+        tax.append(tax[-1] * (1 + g['tax_base'][t]))
+    threshold = model['threshold']['value']
+    cross = next((y for y, v in zip(years, gni) if v >= threshold), None)
+    cost = sum(spend.values())
+    revenue = [facts['tax_ratio'] * (x - 1) for x in tax]  # extra revenue, % of baseline GDP
+    payback = next((y for y, r in zip(years, revenue) if cost > 0 and r >= cost), None)
+    idx = {}
+    for c in model['capabilities']:
+        x = 1.0
+        for t in range(1, min(T, 2050 - years[0] + 1)): x *= 1 + g[c['id']][t]
+        idx[c['id']] = round((x - 1) * 100, 1)
+    return {'years': years, 'gni': [round(v) for v in gni], 'poverty': [round(v, 1) for v in pov], 'vulnerable': [round(v, 1) for v in vul],
+            'extra_revenue': [round(r, 2) for r in revenue], 'crossing_year': cross, 'payback_year': payback, 'cost': round(cost, 2),
+            'capability_gain_2050': idx, 'peak_growth': round((base + max(g['productivity'])) * 100, 2)}
+
+
+def simulate(model, facts, body):
+    d = model['defaults']
+    spend = {p['id']: min(3.0, max(0.0, float((body.get('spend') or {}).get(p['id'], p['default_spend'])))) for p in model['policies']}
+    params = {'base_growth': min(6.0, max(-1.0, float(body.get('base_growth', facts['base_growth'])))),
+              'poverty_elasticity': min(4.0, max(0.0, float(body.get('poverty_elasticity', d['poverty_elasticity']))))}
+    scale = min(2.0, max(0.0, float(body.get('effect_scale', d['effect_scale']))))
+    zero = {p['id']: 0.0 for p in model['policies']}
+    out = {'spend': spend, 'params': {**params, 'effect_scale': scale},
+           'baseline': project(model, facts, zero, params, scale),
+           'scenario': project(model, facts, spend, params, scale),
+           'low': project(model, facts, spend, params, scale * d['uncertainty_low']),
+           'high': project(model, facts, spend, params, scale * d['uncertainty_high']),
+           'threshold': model['threshold']['value'], 'end_year': d['end_year']}
+    # Which lever matters most under these assumptions: put the same extra 0.5% of GDP on each lever alone.
+    at = lambda run, year: run['gni'][run['years'].index(year)]
+    rank = []
+    for p in model['policies']:
+        alone = project(model, facts, {**zero, p['id']: 0.5}, params, scale)
+        rank.append({'id': p['id'], 'name': p['name'], 'gni_gain_2050': at(alone, 2050) - at(out['baseline'], 2050),
+                     'poverty_change_2050': round(alone['poverty'][alone['years'].index(2050)] - out['baseline']['poverty'][out['baseline']['years'].index(2050)], 1),
+                     'first_effect_year': d['start_year'] + p['lag'] + 1})
+    out['ranking'] = sorted(rank, key=lambda r: -r['gni_gain_2050'])
+    return out
+
 
 def report(data):
- f=data['flows']; n=data['needs']; tax=data['tax'][0]; total=sum(x['amount_cop'] for x in f if x['destination']=='Initial national budget'); a=next(x for x in n if x['territory']=='Colombia' and x['year']==2025)
- lines=[f"Colombia's initial national spending plan for 2025 was {total/1e12:.3f} trillion Colombian pesos. [law]",f"The revenue plan was 511.007 trillion pesos, leaving a 12 trillion financing gap in the original plan. [law, dnp]",f"The tax authority reported gross tax collection of {tax['value_cop']/1e12:.0f} trillion pesos in 2025. This is a separate actual measure, not a reconciliation to budget revenues. [dian]",f"DANE estimated monetary poverty at {a['value']:.1f} percent nationally in 2025. [dane]",'These statistics do not establish that particular expenditures caused changes in poverty. The platform shows evidence, not a recommendation to move legally restricted funds.']
- return '\n\n'.join(lines)+'\n\nSOURCES\n'+'\n'.join(f"[{s['id']}] {s['title']}: {s['url']}" for s in data['sources'] if s['id'] in ['law','dnp','dian','dane'])
+    f = data['flows']; n = data['needs']; tax = data['tax'][0]
+    total = sum(x['amount_cop'] for x in f if x['destination'] == 'Initial national budget')
+    a = next(x for x in n if x['territory'] == 'Colombia' and x['year'] == 2025)
+    lines = [f"Colombia's initial national spending plan for 2025 was {total/1e12:.3f} trillion Colombian pesos. [law]",
+             "The revenue plan was 511.007 trillion pesos, leaving a 12 trillion financing gap in the original plan. [law, dnp]",
+             f"The tax authority reported gross tax collection of {tax['value_cop']/1e12:.0f} trillion pesos in 2025. This is a separate actual measure, not a reconciliation to budget revenues. [dian]",
+             f"DANE estimated monetary poverty at {a['value']:.1f} percent nationally in 2025. [dane]",
+             'These statistics do not establish that particular expenditures caused changes in poverty. The platform shows evidence, not a recommendation to move legally restricted funds.']
+    return '\n\n'.join(lines) + '\n\nSOURCES\n' + '\n'.join(f"[{s['id']}] {s['title']}: {s['url']}" for s in data['sources'] if s['id'] in ['law', 'dnp', 'dian', 'dane'])
+
 
 def export_parquet():
- import pyarrow as pa,pyarrow.parquet as pq
- for name in QUERIES:
-  pq.write_table(pa.Table.from_pylist(load(name)),DATA/(name+'.parquet'),compression='zstd')
+    import pyarrow as pa, pyarrow.parquet as pq
+    for name in QUERIES:
+        pq.write_table(pa.Table.from_pylist(load(name)), DATA / (name + '.parquet'), compression='zstd')
+
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--preview',action='store_true');ap.add_argument('--port',type=int,default=8765);ap.add_argument('--no-browser',action='store_true');ap.add_argument('--parquet',action='store_true');args=ap.parse_args()
- if args.parquet: export_parquet()
- con=None if args.preview else build_graph()
- def getdata():
-  if con is None:return {**{n:load(n) for n in QUERIES},'engine':'Static preview — NOT Relate'}
-  return {**{n:[dict(r) for r in con.execute(q).fetchall()] for n,q in QUERIES.items()},'engine':'Relate DB — live Cypher queries'}
- class Handler(SimpleHTTPRequestHandler):
-  def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT/'web'),**kw)
-  def reply(self,code,obj):
-   b=json.dumps(obj,ensure_ascii=False,default=str).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
-  def need_graph(self):
-   if con is None:self.reply(503,{'error':'Graph Explorer needs full mode with Relate (./run.sh). Preview mode has no graph.'});return False
-   return True
-  def do_GET(self):
-   u=urlparse(self.path);qs=parse_qs(u.query)
-   try:
-    if u.path in ('/api/data','/api/report'):
-     d=getdata();self.reply(200,d if u.path.endswith('data') else {'script':report(d)})
-    elif u.path=='/api/explore':
-     if not self.need_graph():return
-     key=qs.get('q',[''])[0]
-     if key=='':self.reply(200,{k:{'title':v['title'],'why':v['why'],'cypher':v['cypher']} for k,v in EXPLORE.items()});return
-     if key not in EXPLORE:self.reply(404,{'error':'Unknown question'});return
-     self.reply(200,{**run_cypher(con,EXPLORE[key]['cypher']),'title':EXPLORE[key]['title'],'why':EXPLORE[key]['why']})
-    elif u.path=='/api/trace':
-     if not self.need_graph():return
-     self.reply(200,run_cypher(con,TRACE,{'id':qs.get('id',[''])[0]}))
-    else:super().do_GET()
-   except Exception as e:self.reply(500,{'error':str(e)})
-  def do_POST(self):
-   if urlparse(self.path).path!='/api/cypher':self.reply(404,{'error':'Not found'});return
-   if not self.need_graph():return
-   try:
-    n=int(self.headers.get('Content-Length') or 0)
-    if n>8000:self.reply(413,{'error':'Query too long'});return
-    q=(json.loads(self.rfile.read(n) or b'{}').get('query') or '').strip()
-    if not q:self.reply(400,{'error':'Empty query'});return
-    self.reply(200,run_cypher(con,q))
-   except Exception as e:self.reply(400,{'error':str(e),'note':'The console is read-only: Relate rejects writes.'})
- server=HTTPServer(('127.0.0.1',args.port),Handler);url=f'http://127.0.0.1:{args.port}';print(url,flush=True)
- if not args.no_browser:threading.Timer(.5,lambda:webbrowser.open(url)).start()
- try:server.serve_forever()
- except KeyboardInterrupt:pass
- finally:
-  server.server_close()
-  if con:con.close()
-if __name__=='__main__':main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--preview', action='store_true'); ap.add_argument('--port', type=int, default=8765)
+    ap.add_argument('--no-browser', action='store_true'); ap.add_argument('--parquet', action='store_true')
+    args = ap.parse_args()
+    if args.parquet: export_parquet()
+    con = None if args.preview else build_graph()
+    lock = threading.Lock()
+    allowed_hosts = {f'127.0.0.1:{args.port}', f'localhost:{args.port}'}
+
+    def getdata():
+        if con is None:
+            return {**{n: load(n) for n in QUERIES}, 'engine': 'Static preview, not Relate', 'live': False}
+        return {**{n: run_cypher(con, q)['rows'] for n, q in QUERIES.items()}, 'engine': 'Relate, live Cypher queries', 'live': True}
+
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw): super().__init__(*a, directory=str(ROOT / 'web'), **kw)
+
+        def log_message(self, *a): pass
+
+        def reply(self, code, obj):
+            b = json.dumps(obj, ensure_ascii=False, default=str).encode()
+            self.send_response(code); self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(b))); self.send_header('X-Content-Type-Options', 'nosniff'); self.end_headers(); self.wfile.write(b)
+
+        def local_only(self):
+            """Block DNS rebinding and cross-site requests: only this page on this machine may call the API."""
+            if self.headers.get('Host') not in allowed_hosts:
+                self.reply(403, {'error': 'Forbidden host'}); return False
+            origin = self.headers.get('Origin')
+            if origin and urlparse(origin).netloc not in allowed_hosts:
+                self.reply(403, {'error': 'Forbidden origin'}); return False
+            return True
+
+        def need_graph(self):
+            if con is None:
+                self.reply(503, {'error': 'The graph explorer needs full mode with Relate. Start the app with ./run.sh (without --preview).'}); return False
+            return True
+
+        def do_GET(self):
+            u = urlparse(self.path); qs = parse_qs(u.query)
+            if not u.path.startswith('/api/'): return super().do_GET()
+            if not self.local_only(): return
+            try:
+                with lock:
+                    if u.path == '/api/data': self.reply(200, getdata())
+                    elif u.path == '/api/report': self.reply(200, {'script': report(getdata())})
+                    elif u.path == '/api/twin':
+                        d = getdata(); m = get_model(con)
+                        self.reply(200, {'model': m, 'facts': baseline_facts(d['indicators'], d['needs']), 'live': con is not None, 'cypher': MODEL_QUERIES})
+                    elif u.path == '/api/paths':
+                        if self.need_graph(): self.reply(200, run_cypher(con, PATHS, {'id': qs.get('id', [''])[0]}))
+                    elif u.path == '/api/explore':
+                        if not self.need_graph(): return
+                        key = qs.get('q', [''])[0]
+                        if key == '': self.reply(200, EXPLORE)
+                        elif key not in EXPLORE: self.reply(404, {'error': 'Unknown question'})
+                        else: self.reply(200, {**run_cypher(con, EXPLORE[key]['cypher']), 'title': EXPLORE[key]['title'], 'why': EXPLORE[key]['why']})
+                    elif u.path == '/api/trace':
+                        if self.need_graph(): self.reply(200, run_cypher(con, TRACE, {'id': qs.get('id', [''])[0]}))
+                    else: self.reply(404, {'error': 'Not found'})
+            except Exception as e:
+                self.reply(500, {'error': str(e)})
+
+        def do_POST(self):
+            path = urlparse(self.path).path
+            if not self.local_only(): return
+            if path not in ('/api/cypher', '/api/simulate'): return self.reply(404, {'error': 'Not found'})
+            if (self.headers.get('Content-Type') or '').split(';')[0].strip() != 'application/json':
+                return self.reply(415, {'error': 'Content-Type must be application/json'})
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                if n > 8000: return self.reply(413, {'error': 'Request too long'})
+                body = json.loads(self.rfile.read(n) or b'{}')
+                with lock:
+                    if path == '/api/simulate':
+                        d = getdata(); self.reply(200, simulate(get_model(con), baseline_facts(d['indicators'], d['needs']), body))
+                    else:
+                        if not self.need_graph(): return
+                        q = (body.get('query') or '').strip()
+                        if not q: return self.reply(400, {'error': 'Write a Cypher query first.'})
+                        self.reply(200, run_cypher(con, q))
+            except Exception as e:
+                self.reply(400, {'error': str(e)})
+
+    server = HTTPServer(('127.0.0.1', args.port), Handler); url = f'http://127.0.0.1:{args.port}'; print(url, flush=True)
+    if not args.no_browser: threading.Timer(.5, lambda: webbrowser.open(url)).start()
+    try: server.serve_forever()
+    except KeyboardInterrupt: pass
+    finally:
+        server.server_close()
+        if con: con.close()
+
+
+if __name__ == '__main__': main()

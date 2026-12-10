@@ -2,49 +2,51 @@
 
 **Project name:** GovernGraph
 
-**Tagline:** Follow Colombia's public money from revenue to spending, with every number linked to its official source, on a Relate graph.
+**Tagline:** A policy twin for Colombia: official data, public money and transparent assumptions in one Relate graph.
 
 **GitHub:** https://github.com/ArbeyAragon/GovernGraph (public, topics `relate`, `relate-neo4j-hackathon`)
 
 **Demo video:** <YouTube link, ≤ 2 min, unlisted or public>
 
 ## Inspiration
-In Colombia, monetary poverty was 28.0% in 2025 (DANE), yet citizens cannot easily follow how the national budget moves from revenue to spending, or put that next to social needs. The information exists, but it is scattered across decrees, PDF reports and portals that do not link to each other.
+Colombia's income per person is US$7,900; the World Bank's high-income line is US$14,375. At the pace of the last decade (1.28% a year) the country would not cross it until the 2070s. The data to discuss what could change that exists, but it is scattered across decrees, PDFs and portals, and policy debate rarely shows its assumptions.
 
 ## What it does
-- Interactive Sankey of Colombia's **initial 2025 national budget** (COP 523.007 trillion), from revenue categories to spending types. Click any ribbon to see its stage, status and the official document it comes from.
-- Keeps the **COP 12 trillion financing gap** and a rounding residual as clearly labelled *derived* values, never as collected money.
-- Shows DIAN's 2025 gross tax collection as a **separate** measure, on purpose not reconciled to the budget.
-- Compares monetary poverty for 23 DANE city survey domains plus national, urban and rural (2024–2025).
-- Hypothetical allocation tool (equal vs. poverty-weighted) that conserves the budget and says plainly it is illustrative, not causal.
-- **Graph Explorer on Relate:** click any ribbon to see its live provenance path through the graph; run named graph questions (provenance audit, derived values, source coverage and data gaps, poverty change by territory), each with its Cypher; or ask your own question in a read-only Cypher console.
-- Generates an English, evidence-cited script for briefings or narration, with no LLM.
+GovernGraph is a policy twin for Colombia on a Relate graph.
+- **Simulate.** Move six policy levers (education, science, infrastructure, justice and security, formal work, rural development) and see when Colombia would reach high income, with an uncertainty band, poverty, vulnerable employment, cost and payback.
+- **Follow the mechanism.** Pick a policy and see every route it takes through the economy to household income, found by Relate with a variable-length traversal.
+- **See the gaps.** 13 World Bank indicators, Colombia against high-income economies.
+- **Follow the money.** The 2025 national budget as a Sankey; click any stream to trace it through the graph to its official document.
+- **Ask the graph.** Nine explained Cypher questions and a read-only console.
+Starting values are official statistics. Every policy effect is an assumption that is stored in the graph, shown in the interface and adjustable. It is a scenario tool, not a forecast.
 
 ## How we built it
-- **Relate** (embedded, `relate-db` Python package) stores the graph in a single `.rl` file: `Account`, `Flow`, `Territory`, `Observation`, `TaxObservation` and `Source` nodes, linked by `FUNDS`, `DESTINATION`, `HAS_OBSERVATION` and `EVIDENCED_BY` relationships.
-- Every number the UI shows comes from a **live Cypher traversal** that has to pass through `EVIDENCED_BY` to a `Source`, so a fact with no source cannot be displayed. At startup the app checks that each query returns every bundled record, then serves from a `read_only=True` connection, so the judge-facing Cypher console is safe: Relate itself rejects writes.
-- Python standard-library HTTP server, vanilla JS/SVG front end, PyArrow for reproducible Parquet export. No paid APIs, no cloud, no Docker.
+- **Relate** (embedded `relate-db`, single `.rl` file) holds budget flows, DANE observations, World Bank indicator values, and the model itself: `Policy -TARGETS-> Capability -DRIVES-> Capability`, with strength and delay on each relationship.
+- The simulator reads the model from Relate and propagates effects along `DRIVES`. Routes come from `(:Policy)-[:TARGETS]->()-[:DRIVES*0..5]->(outcome)` with `reduce()` over relationships.
+- Every fact must reach a `Source` through `EVIDENCED_BY`; an audit query proves none is missing.
+- After seeding, the store is reopened `read_only=True`, so the public Cypher console cannot change data: Relate rejects writes.
+- Python standard-library server, vanilla JS and SVG. No paid APIs, cloud or LLM.
 
 ## Relate capabilities used
-Embedded Python API (`relate.connect`, `execute`, `fetchall`, `single`), single-file `.rl` persistent store, read-only connections, openCypher `MATCH`/`OPTIONAL MATCH`/`MERGE`/`CREATE` with parameters, named paths and `length(path)`, `labels()`/`type()`, aggregation, and Node/Relationship/Path results.
+Embedded Python API, single-file persistent store, read-only connections, parameterised openCypher (`MATCH`, `OPTIONAL MATCH`, `MERGE`, `FOREACH`), relationship properties, variable-length paths, `reduce()`, list comprehensions over `nodes(path)`, aggregation, and Node/Relationship/Path results.
 
 ## Challenges
-Official fiscal sources use different accounting stages (planned, committed, paid) and rounding. We chose to show residuals and gaps explicitly rather than force numbers to agree, and to refuse tax-to-project links that are not published.
+Keeping observed data and assumptions visibly apart; official sources that use different accounting stages; refusing links (tax to project, budget to city) that no source publishes.
 
 ## Accomplishments
-A budget view that balances to the peso, where every figure can be traced back to its legal or statistical source in one click.
+A budget that balances to the peso with one-click provenance, and a policy model whose every assumption is a queryable relationship.
 
 ## What we learned
-Graph provenance (`EVIDENCED_BY`) is a natural way to enforce "no source, no number" in civic data.
+A graph is a natural home for both evidence (`EVIDENCED_BY`) and mechanism (`DRIVES`): the same traversal explains a number and a policy.
 
 ## What's next
-Municipal budgets (CUIPO), SGP/SGR transfers, BPIN projects linked to SECOP contracts through DNP's published bridge, and a development-capability chain (education → skills → productivity → formal employment → household income → tax base → public investment), modelled as plausible mechanisms, never as causal claims.
+Calibrate the links against published evaluations; municipal budgets (CUIPO), SGP/SGR transfers, BPIN projects and SECOP contracts, so each real investment can be attached to the capability it is meant to build.
 
 ## Built with
-python, relate, cypher, pyarrow, javascript, svg, html, css, dane, dnp, dian, open-data
+python, relate, cypher, pyarrow, javascript, svg, html, css, world-bank-open-data, dane, dnp, dian
 
 ## Third-party tools and AI disclosure
-- Data: Decree 1621 of 2024 (MinHacienda), DNP sector report, DANE monetary poverty 2025, DIAN 2025 management report. All public.
+- Data: World Bank Open Data API (CC BY 4.0), Decree 1621 of 2024 (MinHacienda), DNP sector report, DANE monetary poverty 2025, DIAN 2025 management report. All public.
 - AI tools: development assisted by Anthropic's Claude Code and by ChatGPT for research framing. All figures were transcribed from the official documents listed in `data/sources.csv`; no figure is generated by AI at runtime.
 - Libraries: relate-db (Apache-2.0), pyarrow (Apache-2.0).
 
@@ -53,4 +55,4 @@ python, relate, cypher, pyarrow, javascript, svg, html, css, dane, dnp, dian, op
 git clone https://github.com/ArbeyAragon/GovernGraph && cd GovernGraph
 chmod +x run.sh && ./run.sh   # Python 3.9+; no keys, no accounts
 ```
-Open http://127.0.0.1:8765. The header must read "Relate DB — live Cypher queries".
+Open http://127.0.0.1:8765. The top bar must read "Relate, live Cypher queries".

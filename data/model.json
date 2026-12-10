@@ -1,0 +1,244 @@
+{
+ "note": "Every number in this file is a model ASSUMPTION unless its status says otherwise. See docs/MODEL.md.",
+ "threshold": {
+  "id": "high_income",
+  "name": "World Bank high-income threshold",
+  "value": 14375,
+  "unit": "GNI per capita, Atlas method, US$",
+  "fiscal_year": 2027,
+  "source_id": "wbclass",
+  "status": "official"
+ },
+ "defaults": {
+  "start_year": 2025,
+  "end_year": 2075,
+  "effect_scale": 1.0,
+  "poverty_elasticity": 1.5,
+  "formalization_elasticity": 1.5,
+  "uncertainty_low": 0.5,
+  "uncertainty_high": 1.5
+ },
+ "capabilities": [
+  {
+   "id": "human_capital",
+   "name": "Human capital",
+   "kind": "foundation",
+   "plain": "What people know and can do"
+  },
+  {
+   "id": "innovation",
+   "name": "Innovation",
+   "kind": "foundation",
+   "plain": "New products, science and technology"
+  },
+  {
+   "id": "infrastructure",
+   "name": "Infrastructure",
+   "kind": "foundation",
+   "plain": "Roads, ports, energy and internet"
+  },
+  {
+   "id": "institutions",
+   "name": "Rule of law and security",
+   "kind": "foundation",
+   "plain": "Safe territories, working courts, clean contracting"
+  },
+  {
+   "id": "rural_inclusion",
+   "name": "Rural inclusion",
+   "kind": "foundation",
+   "plain": "Rural regions connected to markets and services"
+  },
+  {
+   "id": "private_investment",
+   "name": "Private investment",
+   "kind": "engine",
+   "plain": "Firms putting money into new capacity"
+  },
+  {
+   "id": "productivity",
+   "name": "Productivity",
+   "kind": "engine",
+   "plain": "Value produced per worker"
+  },
+  {
+   "id": "formal_employment",
+   "name": "Formal employment",
+   "kind": "engine",
+   "plain": "Jobs with contracts and social security"
+  },
+  {
+   "id": "household_income",
+   "name": "Household income",
+   "kind": "outcome",
+   "plain": "What families earn"
+  },
+  {
+   "id": "tax_base",
+   "name": "Tax base",
+   "kind": "outcome",
+   "plain": "What the state can collect to reinvest"
+  }
+ ],
+ "policies": [
+  {
+   "id": "education",
+   "name": "Learning from early childhood",
+   "target": "human_capital",
+   "effect": 0.02,
+   "saturation": 1.0,
+   "lag": 6,
+   "default_spend": 0.5,
+   "plain": "Teacher quality, early childhood care, full school day, tutoring for children who fall behind.",
+   "rationale": "Learning gains reach the labour market slowly, so the lag is the longest of all levers."
+  },
+  {
+   "id": "research",
+   "name": "Science, technology and innovation",
+   "target": "innovation",
+   "effect": 0.02,
+   "saturation": 0.8,
+   "lag": 3,
+   "default_spend": 0.3,
+   "plain": "Public R&D, university–industry labs, technology adoption for small firms.",
+   "rationale": "Colombia invests about a tenth of the high-income share of GDP in R&D, so early spending is assumed to have high returns."
+  },
+  {
+   "id": "infrastructure",
+   "name": "Roads, logistics, energy and internet",
+   "target": "infrastructure",
+   "effect": 0.02,
+   "saturation": 1.5,
+   "lag": 3,
+   "default_spend": 0.5,
+   "plain": "Tertiary roads, multimodal freight, ports, rural connectivity and reliable power.",
+   "rationale": "Large projects take years to build; costs are high, so returns saturate later."
+  },
+  {
+   "id": "justice",
+   "name": "Security, justice and clean contracting",
+   "target": "institutions",
+   "effect": 0.02,
+   "saturation": 0.5,
+   "lag": 2,
+   "default_spend": 0.2,
+   "plain": "State presence in territories, faster courts, open contracting and anti-corruption audits.",
+   "rationale": "Mostly organisational reform: cheap relative to GDP, acts through private investment."
+  },
+  {
+   "id": "formalization",
+   "name": "Making formal work easier",
+   "target": "formal_employment",
+   "effect": 0.012,
+   "saturation": 0.5,
+   "lag": 1,
+   "default_spend": 0.2,
+   "plain": "Simpler taxes for small firms, lower cost of the first formal hire, job training tied to employers.",
+   "rationale": "Acts directly on jobs with a short lag, but the direct effect is assumed smaller than productivity-led formalisation."
+  },
+  {
+   "id": "rural",
+   "name": "Rural and regional development",
+   "target": "rural_inclusion",
+   "effect": 0.02,
+   "saturation": 0.8,
+   "lag": 2,
+   "default_spend": 0.3,
+   "plain": "Land titling, irrigation, rural credit, market access for the poorest regions.",
+   "rationale": "Targets the territories where poverty is concentrated; affects household income more than national productivity."
+  }
+ ],
+ "links": [
+  {
+   "from": "human_capital",
+   "to": "productivity",
+   "strength": 0.35,
+   "lag": 2,
+   "rationale": "Skilled workers produce more per hour."
+  },
+  {
+   "from": "human_capital",
+   "to": "innovation",
+   "strength": 0.2,
+   "lag": 2,
+   "rationale": "Research needs trained people."
+  },
+  {
+   "from": "innovation",
+   "to": "productivity",
+   "strength": 0.25,
+   "lag": 2,
+   "rationale": "New technology raises output per worker."
+  },
+  {
+   "from": "infrastructure",
+   "to": "productivity",
+   "strength": 0.3,
+   "lag": 1,
+   "rationale": "Lower logistics and energy costs."
+  },
+  {
+   "from": "infrastructure",
+   "to": "rural_inclusion",
+   "strength": 0.25,
+   "lag": 1,
+   "rationale": "Roads and internet connect rural producers."
+  },
+  {
+   "from": "institutions",
+   "to": "private_investment",
+   "strength": 0.5,
+   "lag": 1,
+   "rationale": "Legal certainty and security lower investment risk."
+  },
+  {
+   "from": "private_investment",
+   "to": "productivity",
+   "strength": 0.3,
+   "lag": 1,
+   "rationale": "More capital per worker."
+  },
+  {
+   "from": "productivity",
+   "to": "formal_employment",
+   "strength": 0.4,
+   "lag": 1,
+   "rationale": "Productive firms can afford formal contracts."
+  },
+  {
+   "from": "productivity",
+   "to": "household_income",
+   "strength": 0.8,
+   "lag": 0,
+   "rationale": "Wages follow productivity."
+  },
+  {
+   "from": "formal_employment",
+   "to": "household_income",
+   "strength": 0.3,
+   "lag": 0,
+   "rationale": "Formal jobs pay more and are more stable."
+  },
+  {
+   "from": "rural_inclusion",
+   "to": "household_income",
+   "strength": 0.3,
+   "lag": 0,
+   "rationale": "Market access raises rural earnings."
+  },
+  {
+   "from": "formal_employment",
+   "to": "tax_base",
+   "strength": 0.5,
+   "lag": 0,
+   "rationale": "Formal workers and firms pay contributions and taxes."
+  },
+  {
+   "from": "household_income",
+   "to": "tax_base",
+   "strength": 0.5,
+   "lag": 0,
+   "rationale": "Higher income and consumption widen the base."
+  }
+ ]
+}

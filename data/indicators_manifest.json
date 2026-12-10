@@ -1,0 +1,91 @@
+{
+ "fetched_at": "2026-12-10T07:23:45.473789+00:00",
+ "license": "CC BY 4.0, World Bank Open Data",
+ "requests": [
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/NY.GNP.PCAP.CD?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "399e5b2abd623a30c05ece8896aaf73c396a84de048fada0e84d0bd43fce6317"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/NY.GDP.PCAP.KD.ZG?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "d25b4c42c0ebf4441335b5dbe50134d0b81f07d302ba0c4137f3ac594998fe6a"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SL.GDP.PCAP.EM.KD?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "0413aa0a72384b9bbedaac619089f90b63253d1429ada35ba957646dc5bfce32"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SE.LPV.PRIM?format=json&per_page=100&mrnev=1",
+   "rows": 2,
+   "sha256": "111a2d6c9aa07bd951f803f1fea9ea10a0fa6af1c7fc5a08ccb3e2c4e6f7a5c5"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SE.TER.ENRR?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "32e87c5bd429f78cc8a3210a8a339af9ba959d5fedc5898049001584564365ff"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/GB.XPD.RSDV.GD.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "4dd81e01c7983037c28511b1d07d941b173453d7aeeccb7fb95dbc0b9b3935a3"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/TX.VAL.TECH.MF.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "51ba505464947719a2e422aadd55303c2ac829e3c1f94a95e04a3431dae3d3e9"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "26649b6d9746aa09f30abaf69a674e1564f886a9d4a430dfad6a05b52f01b59a"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/IT.NET.USER.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 2,
+   "sha256": "49699a7d6e71aaa4e1f3ca46762be2789fa6377e70a6b8bf33ea1e3f07710988"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "400bdaacd3d91cb5829e47e9d7c716c48787ae21506e7dcac9ebd07e7ae844c5"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SL.EMP.VULN.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "479781ffd624d75c464142b6898243556092ff4e1584f369511994195f7582a9"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "1e55b60fb82db7caefcbf43ca8a8563686eed621e0c5768e70c4387e7febf832"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/GC.TAX.TOTL.GD.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "7f875e1a39603a8d0504211880ed821877990978c1ad0898db17bbbedb7b73a8"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/EG.ELC.ACCS.RU.ZS?format=json&per_page=100&mrnev=1",
+   "rows": 3,
+   "sha256": "64406d768c128528c91370a9005ab6a820382fe92e279d28487f34422c9e594b"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL;HIC;OED/indicator/SI.POV.GINI?format=json&per_page=100&mrnev=1",
+   "rows": 1,
+   "sha256": "2a76e118b8b8f597e2edb4a71c3a7ba19ffcfa8cfc29c4069ea10e1cd188f713"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL/indicator/NY.GNP.PCAP.CD?format=json&per_page=100&date=2010:2025",
+   "rows": 16,
+   "sha256": "f54ef994a77a8145fafa6f610375e08ae819e57c620e0b2f6c8a776979f94e8b"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/COL/indicator/NY.GDP.PCAP.KD.ZG?format=json&per_page=100&date=2010:2025",
+   "rows": 16,
+   "sha256": "fa9f2eeb0c2388c9fa8604da102028d6095e97419595daf7cf5c3d7893346d64"
+  }
+ ]
+}

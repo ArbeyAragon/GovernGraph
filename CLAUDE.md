@@ -11,6 +11,9 @@ You are continuing Arbey's civic transparency prototype for the Relate by Neo4j 
 6. Add automatic English video generation using local `say`/`espeak` and FFmpeg (or browser recording), graph facts plus evidence URLs, no external paid AI. Optional rule-based narration is adequate; label it honestly. No LLM required. Verify file sizes. Add a public read-only static export if desired, while retaining live Relate local demo and explaining the difference.
 7. Before submitting, run tests and a real Relate smoke test, inspect the data graph, create reproducible Parquet and a public GitHub repo, verify Devpost rules/eligibility, and record English demo. Do not submit without owner approval. Never assert completeness or national municipal coverage before validation.
 
+## State on 2026-12-10
+Published at https://github.com/ArbeyAragon/GovernGraph. The app now has a policy twin (model in data/model.json, loaded into Relate; assumptions in docs/MODEL.md), World Bank indicators (fetch_worldbank.py) and a redesigned front end (web/index.html, style.css, app.js). Keep observed data and assumptions visibly separate. Figures from the ChatGPT note listed at the end of docs/MODEL.md are unverified and must not enter the graph until checked against primary sources.
+
 ## Storage ceilings
 500 MB curated data including graph and Parquet; 1.5 GB environment; 1 GB temporary media; 2 GB headroom. Check `du -sh . .venv data outputs` and available disk before each new source. Use no-cache installs; avoid duplicating raw inputs. Never automatically delete original user data. Stop if free space drops below 1 GB.
 

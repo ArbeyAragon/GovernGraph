@@ -1,6 +1,178 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GovernGraph | Public Capital Intelligence</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172a36;font:15px system-ui,sans-serif}header{background:#102c36;color:white;padding:32px max(5vw,20px)}h1{font-size:clamp(32px,5vw,54px);margin:10px 0}header p{color:#c4d8dd}main{max-width:1180px;margin:auto;padding:24px}section{background:white;border:1px solid #dbe4e7;border-radius:14px;padding:24px;margin:18px 0}h2{margin-top:0}h3{font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#edf5f4;padding:16px;border-radius:10px}.metric strong{display:block;font-size:28px}.muted,small{color:#526970}.notice{border-left:4px solid #b77724;padding:12px;background:#fff7e8}a{color:#146b73}button,select,input{font:inherit;padding:9px;border:1px solid #aabdc2;border-radius:8px}button{background:#146b73;color:white;cursor:pointer}svg{width:100%;min-width:650px;display:block}svg path{cursor:pointer}svg path:hover,svg path:focus{opacity:.85;outline:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #e6eded}td:last-child,th:last-child{text-align:right}.bar{display:inline-block;height:9px;background:#16857c;margin-left:10px;border-radius:3px}pre{white-space:pre-wrap;background:#f0f5f5;padding:15px;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#c8efea}label{display:block;margin:8px 0}#detail{min-height:60px}footer{padding:20px;text-align:center}.source{padding:10px 0;border-bottom:1px solid #eee}.pill{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b9e3db} 
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.chip{background:#e2eff0;border:1px solid #b9d3d6;border-radius:999px;padding:4px 10px;font-size:13px}.chip.src{background:#fff1d9;border-color:#e3c28d}.rel{font:12px ui-monospace,monospace;color:#7a5b16}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.presets button{background:white;color:#146b73;border-color:#146b73}.presets button.on{background:#146b73;color:white}textarea{width:100%;min-height:84px;font:13px ui-monospace,monospace;padding:10px;border:1px solid #aabdc2;border-radius:8px}code,.cy{font-family:ui-monospace,monospace;font-size:13px}details summary{cursor:pointer;color:#146b73}.error{color:#9b2c1f}</style></head><body><header><div class="pill">Evidence-first civic technology · Colombia</div><h1>GovernGraph</h1><p>Follow public money. Understand needs. Explore better outcomes.</p><nav><a href="#flow">Capital flow</a><a href="#graph">Graph explorer</a><a href="#needs">Social needs</a><a href="#sim">Scenarios</a><a href="#media">Media studio</a><a href="#sources">Evidence</a></nav></header><main><p id="engine" class="notice">Loading…</p><div id="metrics" class="grid"></div><section id="flow"><h2>Where is public money planned to go?</h2><p class="muted">2025 original national budget. COP trillion (10¹²). This is not actual expenditure. Select a ribbon for evidence.</p><div class="scroll"><svg id="sankey" viewBox="0 0 900 420" aria-label="National budget Sankey"></svg></div><div id="detail" class="notice">Select a flow to inspect its source.</div></section><section id="graph"><h2>Graph explorer — live Cypher on Relate</h2><p class="muted">Every answer below is computed now by Relate from the graph stored in <code>data/govern-*.rl</code>. The connection is opened read-only, so Relate itself rejects any write.</p><div id="presets" class="presets"></div><p id="why" class="muted"></p><details open><summary>Cypher</summary><pre id="cypher" class="cy"></pre></details><div class="scroll"><table id="result"></table></div><h3>Ask the graph your own question</h3><textarea id="console" spellcheck="false" aria-label="Cypher query">MATCH (t:Territory)-[:HAS_OBSERVATION]->(o:Observation)-[:EVIDENCED_BY]->(s:Source)
-WHERE o.year = 2025 AND o.value > 40
-RETURN t.name AS territory, o.value AS poverty_pct, s.publisher AS evidence
-ORDER BY poverty_pct DESC</textarea><p><button id="run">Run Cypher</button> <small>Read-only · up to 500 rows</small></p></section><section id="needs"><h2>Monetary poverty — DANE survey domains</h2><p>City and metropolitan survey domains are not necessarily municipality boundaries. No budget-to-city funding links are claimed.</p><label>Year <select id="year"><option>2025</option><option>2024</option></select></label><table><thead><tr><th>Survey domain</th><th>Incidence (%)</th></tr></thead><tbody id="poverty"></tbody></table></section><section id="sim"><h2>Explore hypothetical new investment</h2><p class="notice">Illustrative allocation only. No forecast, legal authorization or causal impact. No existing funds are moved.</p><label>New hypothetical funds (COP million) <input id="budget" type="number" min="0" max="1000000000" value="100000"></label><label>Policy rule <select id="rule"><option value="equal">Equal city allocations</option><option value="need">Weight by monetary poverty rate</option></select></label><p>Rate weighting ignores population and project costs; it is not a policy recommendation.</p><table><thead><tr><th>City domain</th><th>Illustrative COP million</th></tr></thead><tbody id="allocation"></tbody></table></section><section id="media"><h2>Media studio</h2><p>Generate an English script from observed facts. No model, API key or paid service required.</p><button id="generate">Generate evidence-based script</button> <button id="download" disabled>Download script</button> <button id="speak" disabled>Read aloud</button><pre id="script">Generate a script to start.</pre><p class="muted">Browser narration uses a local English voice when available. For MP4 export, see docs/MEDIA.md.</p></section><section id="sources"><h2>Evidence library</h2><p>Included sources and planned integrations are distinguished.</p><div id="evidence"></div></section></main><footer>Independent prototype · Not an official government website</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GovernGraph | A policy twin for Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#twin">Skip to the simulator</a>
+
+<header class="top">
+  <a class="brand" href="#twin">GovernGraph</a>
+  <nav aria-label="Sections">
+    <a href="#twin">Policy twin</a>
+    <a href="#mechanism">How policies travel</a>
+    <a href="#gaps">The gaps</a>
+    <a href="#money">Public money</a>
+    <a href="#poverty">Poverty</a>
+    <a href="#graph">Ask the graph</a>
+    <a href="#evidence">Sources</a>
+  </nav>
+  <span id="engine" class="engine" role="status">Connecting</span>
+</header>
+
+<main>
+<section id="twin" class="hero">
+  <div class="wrap">
+    <h1>When does Colombia become a high-income country?</h1>
+    <div class="answer" aria-live="polite">
+      <div class="answer-item">
+        <span class="answer-label">At the pace of the last decade</span>
+        <span class="answer-year" id="yearBase">…</span>
+      </div>
+      <div class="answer-item is-scenario">
+        <span class="answer-label">With the policy mix you choose below</span>
+        <span class="answer-year" id="yearScenario">…</span>
+        <span class="answer-range" id="yearRange"></span>
+      </div>
+    </div>
+    <p class="lede">Colombia's income per person is <strong id="factGni">…</strong>. The World Bank's high-income line is <strong id="factLine">…</strong>. This simulator shows what six kinds of public policy could do to close that distance, using official data as the starting point and a set of assumptions you can read and change.</p>
+
+    <div class="twin">
+      <form class="levers" id="levers" aria-label="Policy levers">
+        <div class="levers-head">
+          <h2>Choose the policy mix</h2>
+          <p>Extra public spending per year, as a share of GDP.</p>
+          <div class="presets" id="mixes" role="group" aria-label="Starting points"></div>
+        </div>
+        <div id="leverList"></div>
+        <p class="total">Total package <strong id="total">…</strong></p>
+        <details class="assume">
+          <summary>Change the assumptions</summary>
+          <label>Growth without new policy <output id="oGrowth"></output>
+            <input type="range" id="pGrowth" min="0" max="4" step="0.01">
+            <small>Default is Colombia's average GDP per person growth, <span id="growthWindow"></span>, from the World Bank.</small></label>
+          <label>How well policies work <output id="oScale"></output>
+            <input type="range" id="pScale" min="0" max="2" step="0.1" value="1">
+            <small>1.0 is the model's central guess. The shaded band already shows 0.5 to 1.5 times this.</small></label>
+          <label>How strongly growth reduces poverty <output id="oElastic"></output>
+            <input type="range" id="pElastic" min="0" max="3" step="0.1" value="1.5">
+            <small>Percent fall in the poverty rate for each 1% of income growth.</small></label>
+        </details>
+      </form>
+
+      <div class="outcome">
+        <figure class="chart-card">
+          <figcaption>
+            <h2>Income per person, 2010 to 2075</h2>
+            <p>GNI per capita in US dollars (World Bank Atlas method). History is observed; everything after 2025 is simulated.</p>
+            <ul class="legend" aria-hidden="true">
+              <li><i class="key key-history"></i>Observed</li>
+              <li><i class="key key-base"></i>Without new policy</li>
+              <li><i class="key key-scenario"></i>With your mix</li>
+              <li><i class="key key-band"></i>If policies work half to one and a half times as well</li>
+            </ul>
+          </figcaption>
+          <div class="chart-holder">
+            <svg id="chart" viewBox="0 0 760 400" role="img" aria-labelledby="chartDesc"></svg>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+          <p id="chartDesc" class="sr"></p>
+        </figure>
+
+        <div class="tiles">
+          <div class="tile"><span class="tile-label">Poverty in 2050</span><strong id="tPoverty">…</strong><span class="tile-note" id="tPovertyNote"></span></div>
+          <div class="tile"><span class="tile-label">Vulnerable employment in 2050</span><strong id="tVuln">…</strong><span class="tile-note" id="tVulnNote"></span></div>
+          <div class="tile"><span class="tile-label">Cost and payback</span><strong id="tCost">…</strong><span class="tile-note" id="tCostNote"></span></div>
+        </div>
+
+        <div class="rank">
+          <h2>Which lever moves income most</h2>
+          <p>The same extra 0.5% of GDP placed on one lever at a time. Bars show added income per person by 2050, under the current assumptions. Formal work and rural development act on jobs and poverty rather than on national income in this model, so read their poverty figure.</p>
+          <div id="ranking"></div>
+        </div>
+      </div>
+    </div>
+    <p class="caveat"><strong>This is a model, not a forecast.</strong> Starting values are official statistics. The size and timing of every policy effect is an assumption stored in the graph and listed under <a href="#mechanism">How policies travel</a>. It cannot tell you what will happen; it shows what follows if the assumptions hold.</p>
+  </div>
+</section>
+
+<section id="mechanism" class="band">
+  <div class="wrap">
+    <h2>How a policy travels through the economy</h2>
+    <p class="section-lede">Each policy strengthens one capability. Capabilities push on each other until the effect reaches household income and the tax base. Pick a policy to follow its path; the routes are found by Relate with a variable-length graph traversal.</p>
+    <div class="policy-tabs" id="policyTabs" role="group" aria-label="Policies"></div>
+    <div class="scroll"><svg id="mech" viewBox="0 0 1030 472" role="img" aria-label="Mechanism graph from policies to outcomes"></svg></div>
+    <div id="policyDetail" class="policy-detail"></div>
+    <details class="fold"><summary>See every assumption behind the links</summary><div class="scroll"><table id="assumptions"></table></div></details>
+  </div>
+</section>
+
+<section id="gaps" class="band band-alt">
+  <div class="wrap">
+    <h2>Where Colombia stands against high-income economies</h2>
+    <p class="section-lede">Latest values from World Bank Open Data. The bar shows how much of the high-income level Colombia has reached; for indicators where lower is better, it shows the reverse.</p>
+    <div id="gapList" class="gap-list"></div>
+  </div>
+</section>
+
+<section id="money" class="band">
+  <div class="wrap">
+    <h2>Where public money is planned to go</h2>
+    <p class="section-lede">Colombia's original 2025 national budget, in trillions of pesos. This is the plan signed into law, not what was spent. Select any stream to trace it to its official document.</p>
+    <div class="scroll"><svg id="sankey" role="img" aria-label="National budget from revenue to spending"></svg></div>
+    <div id="detail" class="trace" aria-live="polite">Select a stream to see its source and its path in the graph.</div>
+  </div>
+</section>
+
+<section id="poverty" class="band band-alt">
+  <div class="wrap">
+    <div class="row-head">
+      <div>
+        <h2>Monetary poverty by city</h2>
+        <p class="section-lede">Share of people below the poverty line in DANE's 23 city survey areas, with national, urban and rural totals. Survey areas are not municipal boundaries.</p>
+      </div>
+      <label class="pick">Year <select id="year"><option>2025</option><option>2024</option></select></label>
+    </div>
+    <div id="povertyBars" class="bars"></div>
+  </div>
+</section>
+
+<section id="graph" class="band">
+  <div class="wrap">
+    <h2>Ask the graph</h2>
+    <p class="section-lede">Every answer is computed now by Relate from the graph file on this machine. The connection is read-only, so Relate rejects any attempt to change the data.</p>
+    <div id="presets" class="presets"></div>
+    <p id="why" class="why"></p>
+    <pre id="cypher" class="code" tabindex="0"></pre>
+    <div class="scroll"><table id="result"></table></div>
+    <h3>Write your own Cypher</h3>
+    <textarea id="console" spellcheck="false" aria-label="Cypher query">MATCH (p:Policy)-[:TARGETS]->(c:Capability)<-[:MEASURES]-(i:Indicator)<-[:OF]-(v:IndicatorValue {kind:'latest'})<-[:REPORTS]-(:Economy {id:'COL'})
+RETURN p.name AS policy, c.name AS strengthens, i.name AS measured_by, v.value AS colombia, v.year AS year
+ORDER BY policy</textarea>
+    <p><button id="run" type="button">Run query</button> <small>Read-only, up to 500 rows</small></p>
+  </div>
+</section>
+
+<section id="evidence" class="band band-alt">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <p class="section-lede">Every number on this page links to one of these. Sources marked as pending are catalogued for the next stage and hold no data yet.</p>
+    <div id="sourceList" class="sources"></div>
+    <h3>Briefing script</h3>
+    <p>A short English script built only from facts in the graph, with citations. No AI model is used.</p>
+    <p><button id="generate" type="button">Write script</button> <button id="download" type="button" disabled>Download script</button></p>
+    <pre id="script" class="code" hidden></pre>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Independent civic prototype built on Relate by Neo4j. Not an official government website. Data: DANE, DNP, DIAN, Ministry of Finance, World Bank (CC BY 4.0).</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
