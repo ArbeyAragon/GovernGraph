@@ -1,0 +1,11 @@
+id,origin,destination,amount_cop,year,stage,source_id,status
+current,Current national revenue,Initial national budget,305777927000000,2025,initial_plan,law,official
+capital,Capital resources,Initial national budget,155769579849588,2025,initial_plan,law,official
+parafiscal,Parafiscal contributions,Initial national budget,4031689853309,2025,initial_plan,law,official
+special,Special funds,Initial national budget,18119471887411,2025,initial_plan,law,official
+public,Public establishments,Initial national budget,27308463866396,2025,initial_plan,law,official
+gap,Unfunded / financing gap,Initial national budget,12000000000000,2025,initial_plan,law,derived_difference
+operations,Initial national budget,Operating expenditure,327937711000000,2025,initial_plan,dnp,official_rounded
+debt,Initial national budget,Debt service,112605186000000,2025,initial_plan,dnp,official_rounded
+investment,Initial national budget,Investment,82464235000000,2025,initial_plan,dnp,official_rounded
+rounding,Initial national budget,Rounding residual,456704,2025,initial_plan,law,derived_rounding

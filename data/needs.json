@@ -1,0 +1,470 @@
+[
+  {
+    "territory": "Quibdó",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 59.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Quibdó",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 61.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Riohacha",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 48.8,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Riohacha",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 45.4,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Sincelejo",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 46.0,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Sincelejo",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 43.3,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Valledupar",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 47.5,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Valledupar",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 40.2,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Florencia",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 43.5,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Florencia",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 37.1,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Popayán",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 38.8,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Popayán",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 36.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cartagena",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 41.1,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cartagena",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 34.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cúcuta",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 35.5,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cúcuta",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 32.2,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Neiva",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 36.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Neiva",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 31.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Montería",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 32.1,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Montería",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 30.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Pasto",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 30.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Pasto",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 29.3,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Santa Marta",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 37.9,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Santa Marta",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 28.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Bucaramanga",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 30.3,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Bucaramanga",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 28.4,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Tunja",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 28.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Tunja",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 26.9,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Ibagué",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 31.3,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Ibagué",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 25.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Armenia",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 27.8,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Armenia",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 25.1,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Barranquilla",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 29.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Barranquilla",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 23.4,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Villavicencio",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 25.8,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Villavicencio",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 23.4,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Pereira",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 24.5,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Pereira",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 21.2,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cali",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 23.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Cali",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 19.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Bogotá",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 19.6,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Bogotá",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 17.8,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Medellín",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 22.1,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Medellín",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 16.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Manizales",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 16.7,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Manizales",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 13.2,
+    "unit": "percent",
+    "scope": "DANE city survey domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Colombia",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 31.8,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Colombia",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 28.0,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Urban centres",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 28.6,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Urban centres",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 24.6,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Rural and dispersed centres",
+    "year": 2024,
+    "indicator": "Monetary poverty",
+    "value": 42.5,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  },
+  {
+    "territory": "Rural and dispersed centres",
+    "year": 2025,
+    "indicator": "Monetary poverty",
+    "value": 39.5,
+    "unit": "percent",
+    "scope": "national or geographic domain",
+    "source_id": "dane"
+  }
+]

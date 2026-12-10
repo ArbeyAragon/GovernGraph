@@ -1,0 +1,102 @@
+[
+  {
+    "id": "current",
+    "origin": "Current national revenue",
+    "destination": "Initial national budget",
+    "amount_cop": 305777927000000,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "official"
+  },
+  {
+    "id": "capital",
+    "origin": "Capital resources",
+    "destination": "Initial national budget",
+    "amount_cop": 155769579849588,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "official"
+  },
+  {
+    "id": "parafiscal",
+    "origin": "Parafiscal contributions",
+    "destination": "Initial national budget",
+    "amount_cop": 4031689853309,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "official"
+  },
+  {
+    "id": "special",
+    "origin": "Special funds",
+    "destination": "Initial national budget",
+    "amount_cop": 18119471887411,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "official"
+  },
+  {
+    "id": "public",
+    "origin": "Public establishments",
+    "destination": "Initial national budget",
+    "amount_cop": 27308463866396,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "official"
+  },
+  {
+    "id": "gap",
+    "origin": "Unfunded / financing gap",
+    "destination": "Initial national budget",
+    "amount_cop": 12000000000000,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "derived_difference"
+  },
+  {
+    "id": "operations",
+    "origin": "Initial national budget",
+    "destination": "Operating expenditure",
+    "amount_cop": 327937711000000,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "dnp",
+    "status": "official_rounded"
+  },
+  {
+    "id": "debt",
+    "origin": "Initial national budget",
+    "destination": "Debt service",
+    "amount_cop": 112605186000000,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "dnp",
+    "status": "official_rounded"
+  },
+  {
+    "id": "investment",
+    "origin": "Initial national budget",
+    "destination": "Investment",
+    "amount_cop": 82464235000000,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "dnp",
+    "status": "official_rounded"
+  },
+  {
+    "id": "rounding",
+    "origin": "Initial national budget",
+    "destination": "Rounding residual",
+    "amount_cop": 456704,
+    "year": 2025,
+    "stage": "initial_plan",
+    "source_id": "law",
+    "status": "derived_rounding"
+  }
+]

@@ -1,0 +1,53 @@
+territory,year,indicator,value,unit,scope,source_id
+Quibdó,2024,Monetary poverty,59.6,percent,DANE city survey domain,dane
+Quibdó,2025,Monetary poverty,61.7,percent,DANE city survey domain,dane
+Riohacha,2024,Monetary poverty,48.8,percent,DANE city survey domain,dane
+Riohacha,2025,Monetary poverty,45.4,percent,DANE city survey domain,dane
+Sincelejo,2024,Monetary poverty,46.0,percent,DANE city survey domain,dane
+Sincelejo,2025,Monetary poverty,43.3,percent,DANE city survey domain,dane
+Valledupar,2024,Monetary poverty,47.5,percent,DANE city survey domain,dane
+Valledupar,2025,Monetary poverty,40.2,percent,DANE city survey domain,dane
+Florencia,2024,Monetary poverty,43.5,percent,DANE city survey domain,dane
+Florencia,2025,Monetary poverty,37.1,percent,DANE city survey domain,dane
+Popayán,2024,Monetary poverty,38.8,percent,DANE city survey domain,dane
+Popayán,2025,Monetary poverty,36.7,percent,DANE city survey domain,dane
+Cartagena,2024,Monetary poverty,41.1,percent,DANE city survey domain,dane
+Cartagena,2025,Monetary poverty,34.6,percent,DANE city survey domain,dane
+Cúcuta,2024,Monetary poverty,35.5,percent,DANE city survey domain,dane
+Cúcuta,2025,Monetary poverty,32.2,percent,DANE city survey domain,dane
+Neiva,2024,Monetary poverty,36.7,percent,DANE city survey domain,dane
+Neiva,2025,Monetary poverty,31.6,percent,DANE city survey domain,dane
+Montería,2024,Monetary poverty,32.1,percent,DANE city survey domain,dane
+Montería,2025,Monetary poverty,30.7,percent,DANE city survey domain,dane
+Pasto,2024,Monetary poverty,30.6,percent,DANE city survey domain,dane
+Pasto,2025,Monetary poverty,29.3,percent,DANE city survey domain,dane
+Santa Marta,2024,Monetary poverty,37.9,percent,DANE city survey domain,dane
+Santa Marta,2025,Monetary poverty,28.6,percent,DANE city survey domain,dane
+Bucaramanga,2024,Monetary poverty,30.3,percent,DANE city survey domain,dane
+Bucaramanga,2025,Monetary poverty,28.4,percent,DANE city survey domain,dane
+Tunja,2024,Monetary poverty,28.7,percent,DANE city survey domain,dane
+Tunja,2025,Monetary poverty,26.9,percent,DANE city survey domain,dane
+Ibagué,2024,Monetary poverty,31.3,percent,DANE city survey domain,dane
+Ibagué,2025,Monetary poverty,25.6,percent,DANE city survey domain,dane
+Armenia,2024,Monetary poverty,27.8,percent,DANE city survey domain,dane
+Armenia,2025,Monetary poverty,25.1,percent,DANE city survey domain,dane
+Barranquilla,2024,Monetary poverty,29.7,percent,DANE city survey domain,dane
+Barranquilla,2025,Monetary poverty,23.4,percent,DANE city survey domain,dane
+Villavicencio,2024,Monetary poverty,25.8,percent,DANE city survey domain,dane
+Villavicencio,2025,Monetary poverty,23.4,percent,DANE city survey domain,dane
+Pereira,2024,Monetary poverty,24.5,percent,DANE city survey domain,dane
+Pereira,2025,Monetary poverty,21.2,percent,DANE city survey domain,dane
+Cali,2024,Monetary poverty,23.6,percent,DANE city survey domain,dane
+Cali,2025,Monetary poverty,19.7,percent,DANE city survey domain,dane
+Bogotá,2024,Monetary poverty,19.6,percent,DANE city survey domain,dane
+Bogotá,2025,Monetary poverty,17.8,percent,DANE city survey domain,dane
+Medellín,2024,Monetary poverty,22.1,percent,DANE city survey domain,dane
+Medellín,2025,Monetary poverty,16.7,percent,DANE city survey domain,dane
+Manizales,2024,Monetary poverty,16.7,percent,DANE city survey domain,dane
+Manizales,2025,Monetary poverty,13.2,percent,DANE city survey domain,dane
+Colombia,2024,Monetary poverty,31.8,percent,national or geographic domain,dane
+Colombia,2025,Monetary poverty,28.0,percent,national or geographic domain,dane
+Urban centres,2024,Monetary poverty,28.6,percent,national or geographic domain,dane
+Urban centres,2025,Monetary poverty,24.6,percent,national or geographic domain,dane
+Rural and dispersed centres,2024,Monetary poverty,42.5,percent,national or geographic domain,dane
+Rural and dispersed centres,2025,Monetary poverty,39.5,percent,national or geographic domain,dane

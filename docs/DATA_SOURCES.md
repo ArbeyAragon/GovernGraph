@@ -1,0 +1,4 @@
+# Official sources and acquisition plan
+See `data/sources.csv` for machine-readable URLs, agency and inclusion status. The four included publications were consulted on 2026-12-10. The initial extract is intentionally small and manually curated, not a full download. The decree is the primary reference for revenue and total initial appropriations, DNP table 1 for rounded spending, DANE chart page 5 for cities and page 2 for national domains, DIAN management report for gross collection. Use the original documents to verify every value.
+
+Next: DIVIPOLA lookup → CUIPO annual municipal revenue/expenditure → SICODIS separate SGP and SGR → DANE population → TerriData sector indicators → MapaInversiones/BPIN → DNP project-contract bridge and SECOP selected records. Download selected columns and filtered years only. Document licensing and source update dates; do not infer exact flow where no join key is published.

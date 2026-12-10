@@ -1,0 +1,13 @@
+id,publisher,title,url,coverage
+law,Ministry of Finance,"Decree 1621 of 2024, articles 1–2",https://www.pte.gov.co/documents/d/pte/decreto-no-1621-de-diciembre-30-de-2024?download=true,Included: original 2025 revenue and appropriation
+dnp,DNP,"2025 Q2 sector report, table 1",https://colaboracion.dnp.gov.co/CDT/Inversiones%20y%20finanzas%20pblicas/Informes%20de%20Seguimiento%20Sectorial/2025%20II/informe_sistemaintegraldelaverdad_2trimestre2025.pdf,"Included: national spending by type, rounded to COP million"
+dane,DANE,"Monetary poverty 2025, pages 2 and 5",https://www.dane.gov.co/files/operaciones/PM/cp-PM-2025.pdf,Included: 23 city survey domains and national 2024–25 rates
+dian,DIAN,"2025 management report, revenue section",https://www.dian.gov.co/atencionciudadano/Documents/Informe-de-Gestion-DIAN-2025-30012026.pdf,"Included: gross tax revenue total, rounded"
+divipola,DANE,DIVIPOLA municipalities,https://www.datos.gov.co/Mapas-Nacionales/DIVIPOLA-C-digos-municipios/gdxc-w37w,Optional download from Mac
+ciffit,DNP,Territorial budget CUIPO,https://ciffit.dnp.gov.co/CIFFIT/tablero-cuipo-entidad,Pending import
+sicodis,DNP,SGP and SGR allocations,https://sicodis.dnp.gov.co/,Pending import
+projects,DNP,Investment projects,https://mapainversiones.dnp.gov.co/,Pending import
+secop,Colombia Compra Eficiente,SECOP II contracts,https://www.datos.gov.co/d/jbjy-vk9h,Pending import
+link,DNP,Projects and contracts,https://www.datos.gov.co/d/uwns-mbwd,Pending import
+terri,DNP,TerriData,https://terridata.dnp.gov.co/,Pending import
+pop,DANE,Population projections,https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion,Pending import
